@@ -155,22 +155,38 @@ python scripts/check_readme.py --topics agent-skill,markdown,readme
 
 ## 致谢与参考
 
-写作范式参照了以下企业级或专业组织维护的开源项目，只借鉴结构与组织方式，不搬运原文、截图或素材：
+参照样本按项目类型分组，写哪一类就对照哪一组；完整清单见 `references/external-cases.md`。只借鉴结构与组织方式，不搬运原文、截图或素材。
+
+**Agent 技能包 / 合集**
 
 | 项目 | 维护方 | 借鉴点 |
 | --- | --- | --- |
-| React | Meta | 定位一句话讲清；多安装方式并列；示例与文档汇聚 |
-| Next.js | Vercel | 框架收益对比；一条命令 Quick Start；平台集成说明 |
-| Tailwind CSS | Tailwind Labs | 品牌头部；能力分类；配置与演示组织 |
-| Django | Django Software Foundation | 章节分层；安装、教程、文档、贡献各归其位 |
-| Flask | Pallets | 极简头部；示例先行；版本与导航清晰 |
-| FastAPI | 开源社区（tiangolo） | 特性配图标；技术栈清单；交互式文档入口 |
-| Prisma | Prisma | 特性表格化；客户端示例；生态链接 |
-| LangChain | LangChain AI | 模块化导航；示例与版本分层 |
-| Homebrew | Homebrew 团队 | 一条命令安装；平台支持表；许可证写清 |
-| Grafana | Grafana Labs | 截图视觉证明；插件生态；贡献指南 |
-| scikit-learn | scikit-learn 社区 | 能力矩阵；安装与文档；引用规范 |
-| Helm | CNCF | 概念导航；安装命令；架构与社区规范 |
+| claude-plugins-official | Anthropic 官方 | 官方目录：分类索引，每条标注能力与兼容工具 |
+| agents | 社区（wshobson） | Markdown 一次写成适配多 Agent，agents/skills/commands 目录与兼容对照表 |
+| awesome-agent-skills | 社区（VoltAgent） | 技能索引：分类条目 + 一句话说明 + 兼容工具 |
+
+**CLI / 命令行工具**
+
+| 项目 | 维护方 | 借鉴点 |
+| --- | --- | --- |
+| jq | jqlang 社区 | 命令 + 预期输出先行，示例贴近真实数据 |
+| Homebrew | Homebrew 团队 | 一条命令安装，平台支持表，贡献与许可证写清 |
+
+**应用 / 系统 / 框架库**
+
+| 项目 | 维护方 | 借鉴点 |
+| --- | --- | --- |
+| Grafana | Grafana Labs | 截图视觉证明，插件生态，构建与贡献指南 |
+| LibreChat | 社区（LibreChat-AI） | 自托管多用户：功能清单、环境依赖、分步启动与权限区分 |
+| Django | Django 软件基金会 | 章节分层，安装、教程、文档、贡献各归其位 |
+| React | Meta | 一句话定位，多安装方式并列，示例与文档汇聚 |
+
+**文档 / 模板 / 合集**
+
+| 项目 | 维护方 | 借鉴点 |
+| --- | --- | --- |
+| create-t3-app | t3-oss | 一条命令多包管理器并列，选型与后续文档入口清晰 |
+| awesome-claude-code | 社区（hesreallyhim） | awesome 索引：分类条目 + 一句话说明，取用路径清晰 |
 
 ## 许可证
 
