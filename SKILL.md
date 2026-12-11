@@ -34,7 +34,7 @@ description: 为要开源到 GitHub 的项目撰写 README 与 About 栏（仓�
 - `references/project-types.md` — 按项目类型分型：技能包 / CLI 工具 / 应用系统 / 文档合集，各自章节侧重、安装写法与 About 口径。
 - `references/readme-blueprint.md` — README 逐章节蓝图：每节写什么、怎么写、通行做法与取舍。
 - `references/about-and-topics.md` — About 描述公式、正反例与标签选择规则。
-- `references/external-cases.md` — 企业级标杆项目范式参照、外链与致谢清单。
+- `references/external-cases.md` — 按四类项目分组的标杆案例：技能包 / CLI / 应用系统 / 合集，各自写法参照、外链与致谢。
 - `assets/README-template.md` — 可直接套用的 README 骨架模板。
 
 ## 不适用
