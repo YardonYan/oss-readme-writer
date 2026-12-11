@@ -120,6 +120,67 @@ def check_fences(text: str) -> list[str]:
     return []
 
 
+def is_separator(line: str) -> bool:
+    """表格分隔行：| --- | :---: | 之类。"""
+    stripped = line.strip()
+    if not stripped.startswith("|"):
+        return False
+    cells = [cell.strip() for cell in stripped.strip("|").split("|")]
+    if not cells:
+        return False
+    for cell in cells:
+        body = cell.strip(":")
+        if len(body) < 3 or set(body) != {"-"}:
+            return False
+    return True
+
+
+def cells_of(line: str) -> int:
+    return len([cell for cell in line.strip().strip("|").split("|")])
+
+
+def check_style(text: str) -> list[str]:
+    """把风格基线里能机械判断的几条变成检查：标题唯一、图数、徽章数、代码块标语言、表格列数。"""
+    issues: list[str] = []
+    lines = list(body_lines(text))
+
+    h1 = sum(1 for line in lines if line.startswith("# "))
+    if h1 != 1:
+        issues.append("一级标题应为 1 个，实际 " + str(h1) + " 个")
+
+    badges = len(re.findall(r"img\.shields\.io", text))
+    if badges > 5:
+        issues.append("徽章过多（" + str(badges) + " 个），建议 3–4 个")
+
+    md_images = [ref for ref in LINK_IMG_MD.findall(text) if "img.shields.io" not in ref]
+    img_tags = len(re.findall(r"<img ", text))
+    figures = len(md_images) + img_tags
+    if figures > 6:
+        issues.append("配图过多（" + str(figures) + " 张），超过上限 6 张")
+
+    in_fence = False
+    for number, line in enumerate(text.split(LN), start=1):
+        stripped = line.strip()
+        if not stripped.startswith(FENCE):
+            continue
+        if not in_fence:
+            language = stripped[len(FENCE):].strip()
+            if not language:
+                issues.append("第 " + str(number) + " 行代码块未标注语言")
+            in_fence = True
+        else:
+            in_fence = False
+
+    for index in range(len(lines) - 1):
+        if lines[index].strip().startswith("|") and is_separator(lines[index + 1]):
+            head = cells_of(lines[index])
+            sep = cells_of(lines[index + 1])
+            if head != sep:
+                issues.append("表格表头 " + str(head) + " 列、分隔行 " + str(sep) + " 列，对不上")
+
+    return issues
+
+
 def headings_and_anchors(text: str) -> tuple:
     """返回（标题锚点集合，二级标题列表，目录标题名）。"""
     seen: dict = {}
@@ -176,6 +237,7 @@ def check_readme(path: str) -> list[str]:
     issues += check_anchor(text)
     issues += check_fences(text)
     issues += check_toc(text)
+    issues += check_style(text)
     return issues
 
 

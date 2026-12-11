@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="100%" role="img" aria-label="系统架构示意：浏览器前端调用 API 服务，API 读写数据库并把重活交给后台任务，底部是推荐的启动顺序">
+  <rect x="0" y="0" width="1200" height="500" rx="18" fill="#fafaf7" stroke="#e8e5df" stroke-width="2"/>
+  <text x="48" y="60" font-size="22" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">这套系统由四块组成</text>
+  <text x="48" y="90" font-size="14" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">读者看架构图只想知道：请求从哪进、数据存在哪、重活谁干</text>
+
+  <rect x="48" y="118" width="300" height="130" rx="14" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="68" y="150" font-size="15" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">前端</text>
+  <text x="68" y="176" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">页面、表单、权限可见性</text>
+  <text x="68" y="198" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">只调 API，不直连数据库</text>
+  <text x="68" y="230" font-size="12" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">端口 5173（开发）</text>
+
+  <rect x="428" y="118" width="300" height="130" rx="14" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="448" y="150" font-size="15" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">API 服务</text>
+  <text x="448" y="176" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">鉴权、业务规则、审计日志</text>
+  <text x="448" y="198" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">唯一写数据库的入口</text>
+  <text x="448" y="230" font-size="12" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">端口 8000</text>
+
+  <rect x="808" y="118" width="344" height="56" rx="12" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="828" y="142" font-size="14" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">数据库</text>
+  <text x="828" y="162" font-size="12" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">业务主表、日志表；迁移用脚本，不手改</text>
+
+  <rect x="808" y="192" width="344" height="56" rx="12" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="828" y="216" font-size="14" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">后台任务</text>
+  <text x="828" y="236" font-size="12" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">导出、通知、重试；失败可重放</text>
+
+  <path d="M348 183 L424 183" stroke="#c96442" stroke-width="2" fill="none"/>
+  <path d="M424 183 L416 178 L416 188 Z" fill="#c96442"/>
+  <text x="352" y="174" font-size="11" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">HTTP / JSON</text>
+
+  <path d="M728 172 L804 146" stroke="#c96442" stroke-width="2" fill="none"/>
+  <path d="M804 146 L795 143 L798 152 Z" fill="#c96442"/>
+  <text x="750" y="136" font-size="11" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">读写</text>
+
+  <path d="M728 190 L804 220" stroke="#c96442" stroke-width="2" fill="none"/>
+  <path d="M804 220 L798 212 L793 221 Z" fill="#c96442"/>
+  <text x="752" y="214" font-size="11" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">入队</text>
+
+  <rect x="48" y="300" width="1104" height="76" rx="12" fill="#C0A276" fill-opacity="0.14" stroke="#C0A276" stroke-dasharray="5 4"/>
+  <text x="72" y="330" font-size="14" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">启动顺序：数据库 → 迁移 → API → 后台任务 → 前端</text>
+  <text x="72" y="356" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">跳步是新手跑不起来的第一原因，README 里按这个顺序给命令，每步带一条验证方式</text>
+
+  <text x="48" y="424" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">账号与权限在 README 里写到「角色 → 能看什么 → 能改什么」，只给测试账号，不给真实账号与密钥。</text>
+  <text x="48" y="450" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">未实现的模块、只在测试环境生效的开关，单列一节写清，别让读者自己去撞。</text>
+</svg>

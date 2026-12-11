@@ -9,7 +9,7 @@
 > 为要开源到 GitHub 的项目写 README、About 描述和 topics 标签，让不同仓库的门面读起来是同一个作者的手笔。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-c96442.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.3.2-c96442.svg)]()
+[![Version](https://img.shields.io/badge/Version-1.4.0-c96442.svg)]()
 ![Markdown](https://img.shields.io/badge/format-markdown-6b6964.svg)
 [![Zero runtime deps](https://img.shields.io/badge/deps-zero-6b6964.svg)]()
 
@@ -126,8 +126,9 @@ Star 趋势图不是想挂就挂，满足任一条件才装：star >= 100；仓�
 | 风格基线 | 口吻纪律、去 AI 味黑话表、配色字体令牌、徽章与折叠规范 |
 | 分型分流 | 四类项目各自的章节侧重、用哪些块、典型误区与参照标杆 |
 | 插画规范 | 2–6 张图的上限逻辑、排序规则、SVG 手写规范、截图纪律、禁止清单 |
-| 范例片段 | 四类项目的 About 成品样例与最小输入输出对照 |
-| 自检脚本 | 零依赖 Python 脚本，拦断图、失效锚点、目录错位、中英不平行、块库不一致、About 与 topics 违规 |
+| 范例片段 | 四类项目各一份成品 README（中英双语）+ 四类 About 样例 |
+| 交付清单 | 六组可打勾自查项，⚙ 标记的由脚本自动查，其余人工过 |
+| 自检脚本 | 零依赖 Python 脚本，拦断图、失效锚点、目录错位、图数与徽章数越界、中英不平行、块库不一致、About 与 topics 违规 |
 
 **章节按三层排，不按作者想到的顺序排**
 
@@ -169,12 +170,14 @@ cp -R oss-readme-writer /path/to/your/skills/
 
 ## 样例片段
 
-骨架之外给两份填好的成品：
+骨架之外给四份填好的成品，四类项目各一份：
 
-- `examples/cli-readme-example.md` — 虚构 CLI 工具 `repo-scan` 的完整 README，带真实命令输出、参数表、配置与排错。
-- `examples/skill-readme-example.md` — 虚构技能包 `weekly-digest` 的完整 README，示范三条安装路径、触发语、兼容表与边界。
+- `examples/skill-readme-example.md` — 虚构技能包 `weekly-digest`：三条安装路径、触发语、兼容表、边界。
+- `examples/cli-readme-example.md` — 虚构 CLI `repo-scan`：真实命令输出、参数表、配置、排错。
+- `examples/app-readme-example.md` — 虚构内部系统 `ticket-flow`：架构图、分步启动带验证、角色权限表、部署。
+- `examples/docs-readme-example.md` — 虚构合集 `api-review-notes`：分类索引、条目卡片、贡献规则。
 
-两份都有英文版，且都通过了 `check_readme.py` 的全部检查。不确定某节该写多长、表格该几列，直接对照它们。
+每份都有英文版，且都通过了 `check_readme.py` 的全部检查。不确定某节该写多长、表格该几列，直接对照它们。
 
 `examples/about-snippets.md` 则给了四类项目各一条成品 About 和对应 README 侧重：
 
@@ -209,6 +212,8 @@ oss-readme-writer/
 │   ├── block-stack.svg             # 块拼装示意图
 │   ├── blueprint-layers.svg        # 章节分层图
 │   ├── skill-anatomy.svg           # 技能包结构图
+│   ├── app-architecture.svg        # 系统架构示意图
+│   ├── docs-structure.svg          # 合集两层结构图
 │   ├── illustration-rules.md       # 插画与图示规范
 │   └── README-template.md          # 单文件兜底骨架
 ├── examples/
@@ -216,6 +221,10 @@ oss-readme-writer/
 │   ├── cli-readme-example.en.md    # 同上的英文版
 │   ├── skill-readme-example.md     # 技能包类成品 README 示例（中文）
 │   ├── skill-readme-example.en.md  # 同上的英文版
+│   ├── app-readme-example.md       # 应用系统类成品示例（中文）
+│   ├── app-readme-example.en.md    # 同上的英文版
+│   ├── docs-readme-example.md      # 文档合集类成品示例（中文）
+│   ├── docs-readme-example.en.md   # 同上的英文版
 │   └── about-snippets.md           # 四类 About 成品样例
 ├── scripts/
 │   ├── assemble_readme.py          # 块装配脚本
@@ -226,6 +235,7 @@ oss-readme-writer/
     ├── project-types.md            # 项目类型分型规则
     ├── readme-blueprint.md         # README 章节蓝图
     ├── about-and-topics.md         # About 与 topics 规范
+    ├── checklist.md                # 交付前自查清单
     └── external-cases.md           # 外部标杆案例与致谢
 ```
 
@@ -243,7 +253,7 @@ python scripts/check_readme.py --blocks blocks
 
 | 检查 | 拦什么 |
 | --- | --- |
-| `--readme` | 残留占位符与块标记、图片断链、回到顶部锚点缺失、代码围栏未闭合、目录锚点对不上或漏节 |
+| `--readme` | 残留占位符与块标记、图片断链、回到顶部锚点缺失、代码围栏未闭合、目录锚点对不上或漏节；风格项：图数超 6、徽章超 5、一级标题不唯一、代码块没标语言、表格列数错位 |
 | `--peer` | 中英两版的标题层级、图数、表数不平行 |
 | `--about` | 缺双语分隔、某段为空、超过 350 字符 |
 | `--topics` | 非 kebab-case、禁用泛词 |

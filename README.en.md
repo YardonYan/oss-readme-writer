@@ -9,7 +9,7 @@
 > A Markdown skill for AI agents that writes READMEs, About descriptions and topics for open-source repositories, so every repo reads like it came from the same author.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-c96442.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.3.2-c96442.svg)]()
+[![Version](https://img.shields.io/badge/Version-1.4.0-c96442.svg)]()
 ![Markdown](https://img.shields.io/badge/format-markdown-6b6964.svg)
 [![Zero runtime deps](https://img.shields.io/badge/deps-zero-6b6964.svg)]()
 
@@ -126,8 +126,9 @@ The block inventory and assembly order live in `blocks/manifest.json`; the rules
 | Style baseline | Tone discipline, AI-jargon table, color and font tokens, badge and collapsible conventions |
 | Type breakdown | Section emphasis, which blocks to use, common mistakes and benchmarks for four project kinds |
 | Illustration rules | The 2–6 figure cap and its logic, figure ordering, hand-written SVG spec, screenshot discipline, banned patterns |
-| Example snippets | Ready About samples and minimal input-output pairs per type |
-| Check script | Zero-dependency Python script that flags broken links, dead anchors, misaligned TOC, unequal zh/en structure, block registry drift, About and topics issues |
+| Example snippets | One finished README per project type (bilingual), plus About samples for all four |
+| Pre-release checklist | Six groups of tick items; ⚙ ones are enforced by the script, the rest are human |
+| Check script | Zero-dependency Python script that flags broken links, dead anchors, misaligned TOC, figure and badge overflow, unequal zh/en structure, block registry drift, About and topics issues |
 
 **Sections are layered, not ordered by what the author remembered to write**
 
@@ -169,12 +170,14 @@ You can also open the files under `references/` and follow the rules without mou
 
 ## Sample snippets
 
-Two finished examples, beyond the skeletons:
+Four finished examples, one per project type:
 
-- `examples/cli-readme-example.md` — a full README for a fictional CLI tool, `repo-scan`, with real command output, flags, configuration and troubleshooting.
-- `examples/skill-readme-example.md` — a full README for a fictional skill package, `weekly-digest`, showing three install paths, trigger phrasing, a compatibility table and scope.
+- `examples/skill-readme-example.md` — fictional skill `weekly-digest`: three install paths, trigger phrasing, compatibility, scope.
+- `examples/cli-readme-example.md` — fictional CLI `repo-scan`: real command output, flags, configuration, troubleshooting.
+- `examples/app-readme-example.md` — fictional internal system `ticket-flow`: architecture, step-by-step startup with checks, role table, deploy.
+- `examples/docs-readme-example.md` — fictional collection `api-review-notes`: category index, entry cards, contribution rules.
 
-Both ship an English version and both pass every `check_readme.py` check. When you are unsure how long a section should be or how many columns a table needs, read them side by side.
+Each ships an English version and passes every `check_readme.py` check. When you are unsure how long a section should be or how many columns a table needs, read them side by side.
 
 `examples/about-snippets.md` holds a finished About and its README emphasis for each of the four types, ready to adapt:
 
@@ -209,6 +212,8 @@ oss-readme-writer/
 │   ├── block-stack.svg             # Block assembly diagram
 │   ├── blueprint-layers.svg        # Section layering diagram
 │   ├── skill-anatomy.svg           # Skill package anatomy diagram
+│   ├── app-architecture.svg        # System architecture diagram
+│   ├── docs-structure.svg          # Collection two-layer diagram
 │   ├── illustration-rules.md       # Illustration and diagram rules
 │   └── README-template.md          # Single-file fallback skeleton
 ├── examples/
@@ -216,6 +221,10 @@ oss-readme-writer/
 │   ├── cli-readme-example.en.md    # Same example in English
 │   ├── skill-readme-example.md     # Finished skill package README (Chinese)
 │   ├── skill-readme-example.en.md  # Same example in English
+│   ├── app-readme-example.md       # Finished application README (Chinese)
+│   ├── app-readme-example.en.md    # Same example in English
+│   ├── docs-readme-example.md      # Finished collection README (Chinese)
+│   ├── docs-readme-example.en.md   # Same example in English
 │   └── about-snippets.md           # Finished About samples per type
 ├── scripts/
 │   ├── assemble_readme.py          # Block assembly script
@@ -226,6 +235,7 @@ oss-readme-writer/
     ├── project-types.md            # Project type rules
     ├── readme-blueprint.md         # README section blueprint
     ├── about-and-topics.md         # About and topics rules
+    ├── checklist.md                # Pre-release checklist
     └── external-cases.md           # External benchmark cases and attribution
 ```
 
@@ -243,7 +253,7 @@ python scripts/check_readme.py --blocks blocks
 
 | Check | What it catches |
 | --- | --- |
-| `--readme` | Leftover placeholders and block markers, broken image links, missing back-to-top anchor, unclosed code fences, TOC anchors that miss or skip a section |
+| `--readme` | Leftover placeholders and block markers, broken image links, missing back-to-top anchor, unclosed code fences, TOC anchors that miss or skip a section; style: more than 6 figures, more than 5 badges, not exactly one H1, unlabelled code fence, table header and separator with different column counts |
 | `--peer` | Chinese and English versions drifting apart in heading levels, image count or table count |
 | `--about` | Missing bilingual separator, an empty half, more than 350 characters |
 | `--topics` | Non kebab-case names, banned generic words |

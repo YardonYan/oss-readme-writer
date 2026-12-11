@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="100%" role="img" aria-label="合集仓库的两层结构：上层是分类索引表，下层是条目卡片，卡片由配图、序号标题、一句话、标签、链接组成">
+  <rect x="0" y="0" width="1200" height="470" rx="18" fill="#fafaf7" stroke="#e8e5df" stroke-width="2"/>
+  <text x="48" y="60" font-size="22" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">合集 README 分两层写</text>
+  <text x="48" y="90" font-size="14" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">第一层给判断：有哪些类别、多少条；第二层给细节：每条一句话能看懂</text>
+
+  <text x="48" y="130" font-size="13" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">第 1 层 · 分类索引表</text>
+  <rect x="48" y="146" width="540" height="148" rx="12" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="68" y="174" font-size="12" font-weight="700" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">类别</text>
+  <text x="190" y="174" font-size="12" font-weight="700" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">管什么</text>
+  <text x="560" y="174" font-size="12" font-weight="700" fill="#6b6964" text-anchor="end" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">数量</text>
+  <line x1="68" y1="184" x2="568" y2="184" stroke="#e8e5df"/>
+  <text x="68" y="206" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">规范</text>
+  <text x="190" y="206" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">写法约定与命名</text>
+  <text x="560" y="206" font-size="13" fill="#1a1916" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">12</text>
+  <text x="68" y="230" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">模板</text>
+  <text x="190" y="230" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">可直接复制的骨架</text>
+  <text x="560" y="230" font-size="13" fill="#1a1916" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">8</text>
+  <text x="68" y="254" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">案例</text>
+  <text x="190" y="254" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">真实项目怎么落地</text>
+  <text x="560" y="254" font-size="13" fill="#1a1916" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">15</text>
+  <text x="68" y="278" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">工具</text>
+  <text x="190" y="278" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">自动检查与生成</text>
+  <text x="560" y="278" font-size="13" fill="#1a1916" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">6</text>
+
+  <text x="628" y="130" font-size="13" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">第 2 层 · 条目卡片</text>
+  <rect x="628" y="146" width="524" height="216" rx="12" fill="#ffffff" stroke="#e8e5df"/>
+  <rect x="652" y="170" width="476" height="70" rx="8" fill="#C0A276" fill-opacity="0.16"/>
+  <text x="890" y="212" text-anchor="middle" font-size="12" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">配图：一张能看出效果的图，宽度 100%</text>
+  <text x="652" y="272" font-size="14" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">01 · 报错信息的写法</text>
+  <text x="652" y="296" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">先说现象再说处置，读者搜得到自己的报错</text>
+  <text x="652" y="322" font-size="12" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">规范 · 错误处理 · 可搜索</text>
+  <text x="652" y="346" font-size="12" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">→ 指向条目正文的相对链接</text>
+
+  <rect x="48" y="384" width="1104" height="62" rx="12" fill="#C0A276" fill-opacity="0.14" stroke="#C0A276" stroke-dasharray="5 4"/>
+  <text x="72" y="412" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">顺序固定：类别 → 数量 → 一句话 → 图 → 标签 → 链接。少了任何一行，读者就得点进去才知道是什么。</text>
+  <text x="72" y="434" font-size="12" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">条目不足 6 条时不要分两层，一张表写完即可；数量是给读者的预期管理，不是装饰。</text>
+</svg>
