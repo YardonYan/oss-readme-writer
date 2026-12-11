@@ -9,7 +9,7 @@
 > 为要开源到 GitHub 的项目写 README、About 描述和 topics 标签，让不同仓库的门面读起来是同一个作者的手笔。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-c96442.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.2.0-c96442.svg)]()
+[![Version](https://img.shields.io/badge/Version-1.2.1-c96442.svg)]()
 ![Markdown](https://img.shields.io/badge/format-markdown-6b6964.svg)
 [![Zero runtime deps](https://img.shields.io/badge/deps-zero-6b6964.svg)]()
 
@@ -92,7 +92,7 @@ oss-readme-writer 是一套 Markdown 规范加一个块库，给 AI Agent 写开
 | 类别 | 数量 | 作用 | 例子 |
 | --- | --- | --- | --- |
 | 公共块 | 6 | 每个仓库都要的头尾骨架 | `header` `toc` `what` `acknowledgements` `license` `footer` |
-| 类型块 | 5–6 / 类 | 四类项目各自的正文骨架，共 22 个 | `skill-install` `cli-quickstart` `cli-troubleshoot` `app-start` `docs-index` |
+| 类型块 | 5–6 / 类 | 四类项目各自的正文骨架，共 22 个，CLI 排错块可关 | `skill-install` `cli-quickstart` `cli-troubleshoot` `app-start` `docs-index` |
 | 附加块 | 4 | 仓库满足条件才加 | `addon-ci` `addon-faq` `addon-changelog` `addon-contributing` |
 | 条件块 | 1 | 达标才装 | `star-record` |
 
@@ -103,6 +103,7 @@ python scripts/assemble_readme.py --list
 python scripts/assemble_readme.py --type skill
 python scripts/assemble_readme.py --type cli --lang en --addons ci,faq
 python scripts/assemble_readme.py --type app --star-record --out README.skeleton.md
+python scripts/assemble_readme.py --type cli --skip cli-troubleshoot
 ```
 
 目录按已拼装块的二级标题自动生成，锚点按 GitHub 规则推算；被跳过或未装配的块会在标准错误里说明原因。
@@ -118,7 +119,7 @@ Star 趋势图不是想挂就挂，满足任一条件才装：star >= 100；仓�
 | 能力 | 说明 |
 | --- | --- |
 | 块库 | 33 个可拼装块：6 公共 + 22 类型 + 4 附加 + 1 条件，中英两版写在同一文件里保持平行 |
-| 装配脚本 | 按类型、语言、附加块拼出骨架，自动生成目录，零依赖 |
+| 装配脚本 | 按类型、语言、附加块拼出骨架，自动生成目录，可关块用 --skip 关，零依赖 |
 | README 蓝图 | 14 节组织顺序，每节写什么、怎么取舍；含 Star 记录触发阈值 |
 | About 公式 | 中文定位 + 量化卖点 + 边界，英文同义复述；附正反例 |
 | topics 规则 | 类型 / 兼容工具 / 主题 / 形态四类，kebab-case，附禁用泛词 |

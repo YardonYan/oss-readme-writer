@@ -1,6 +1,6 @@
 ---
 name: oss-readme-writer
-description: 为要开源到 GitHub 的项目撰写 README 与 About 栏（仓库描述、主题标签）。当用户准备发布或开源一个仓库、需要写 README.md、仓库简介、topics 标签，或要求优化现有开源仓库的门面文案时使用。先按项目类型（Agent 技能包 / CLI 工具 / 应用系统 / 文档合集）分流写法，再用 blocks/ 块库拼装骨架（公共块 + 类型块 + 条件附加块），按作者专属风格基线填充：中英双语、量化卖点前置、痛点先行、特性表格化、排错症状表、图示优先、去 AI 味黑话，保证不同项目读起来风格一致、一眼可辨。不用于写项目内部文档、博客正文或代码注释。
+description: 为要开源到 GitHub 的项目撰写 README 与 About 栏（仓库描述、主题标签）。当用户准备发布或开源一个仓库、需要写 README.md、仓库简介、topics 标签，或要求优化现有开源仓库的门面文案时使用。先按项目类型（Agent 技能包 / CLI 工具 / 应用系统 / 文档合集）分流写法，再用 blocks/ 块库拼装骨架（公共块 + 类型块 + 可关块 + 条件附加块），按作者专属风格基线填充：中英双语、量化卖点前置、痛点先行、特性表格化、排错症状表、图示优先、去 AI 味黑话，保证不同项目读起来风格一致、一眼可辨。不用于写项目内部文档、博客正文或代码注释。
 ---
 
 # 开源 README 与 About 撰写
@@ -15,7 +15,7 @@ description: 为要开源到 GitHub 的项目撰写 README 与 About 栏（仓�
 
 1. **盘点项目素材**：从代码库、用户口述、已有文档里提取——定位、核心特性、技术栈与语言、安装运行方式、可演示的产出、已知边界。素材不足时只问最关键的一两点，不连环追问。
 2. **判项目类型**：对照 `references/project-types.md` 归入 Agent 技能包 / CLI 工具 / 应用系统 / 文档合集；跨类型按主产物归类。
-3. **选块装配**：跑 `python scripts/assemble_readme.py --type <类型> --lang zh|en` 拼出骨架；仓库满足条件时加 `--addons ci,faq,changelog,contributing`，Star 记录达标才加 `--star-record`。规则见 `references/block-system.md`。
+3. **选块装配**：跑 `python scripts/assemble_readme.py --type <类型> --lang zh|en` 拼出骨架；仓库满足条件时加 `--addons ci,faq,changelog,contributing`，Star 记录达标才加 `--star-record`，可关块（如 CLI 排错）确实不需要时加 `--skip <块 id>`。规则见 `references/block-system.md`。
 4. **先定 About**：按 `references/about-and-topics.md` 写双语描述与标签；README 顶部的一句话标语与它保持一致。
 5. **填充成稿**：逐块替换 `{{占位符}}`，按 `references/readme-blueprint.md` 决定每节详略，按 `assets/illustration-rules.md` 配 2–6 张图（常规 3–4 张）；成品里不留块标记和写法注释。
 6. **自检交付**：跑 `python scripts/check_readme.py` 拦残留占位符、About 格式与 topics 违规；对照 `references/personal-style.md` 过口吻与视觉清单；需要作者补真实数字、链接、截图的位置明确标注，不编造。

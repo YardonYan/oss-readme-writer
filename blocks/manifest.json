@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "note": "块清单：装配顺序 = head → head 附加块 → 类型块 → body 附加块 → 条件块 → tail 附加块 → tail。脚本 scripts/assemble_readme.py 按本文件拼装。",
   "head": ["header", "toc", "what"],
   "tail": ["acknowledgements", "license", "footer"],
@@ -33,7 +33,9 @@
         "cli-usage",
         "cli-config",
         "cli-troubleshoot"
-      ]
+      ],
+      "optional": ["cli-troubleshoot"],
+      "optional_note": "排错块默认装配；仓库还没有真实遇到过的问题时用 --skip cli-troubleshoot 关掉，不编造问题"
     },
     "app": {
       "label": "应用 / 管理系统 / 全栈项目",

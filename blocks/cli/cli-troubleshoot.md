@@ -1,4 +1,4 @@
-<!-- block: cli-troubleshoot | 组: cli | 必选 -->
+<!-- block: cli-troubleshoot | 组: cli | 可关（默认装配，--skip cli-troubleshoot 关闭） -->
 <!-- 写法要点：
      - 标题写读者会遇到的现场现象，不写「排错」「FAQ」这种结论式标题当小节名。
      - 按常见到罕见排序；每条给可复制命令，不给「请检查配置」这种空话。

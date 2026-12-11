@@ -103,7 +103,7 @@
 - 标题写读者会遇到的现象（检索导向），不写结论式标题。
 - 三列表：报错原文或现象照抄（能被搜索命中）| 原因 | 处置命令。每条给编号步骤与可复制命令；排查顺序从常见到罕见。
 - 排错清单放 `<details>` 折叠，主页面不被长列表挤占。
-- CLI 类用块 `cli/cli-troubleshoot.md`；其他类型没有真实问题就不写这一节，靠附加块 `addon-faq.md` 兜。
+- CLI 类用块 `cli/cli-troubleshoot.md`，属可关块：`--skip cli-troubleshoot` 关掉；其他类型没有真实问题就不写这一节，靠附加块 `addon-faq.md` 兜。
 
 ## Star 记录（条件块）
 

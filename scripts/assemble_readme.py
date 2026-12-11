@@ -7,6 +7,7 @@
     python assemble_readme.py --list
     python assemble_readme.py --type skill
     python assemble_readme.py --type cli --lang en --addons ci,faq
+    python assemble_readme.py --type cli --skip cli-troubleshoot
     python assemble_readme.py --type app --star-record --out README.skeleton.md
 
 装配顺序：head → head 附加块 → 类型块 → body 附加块 → 条件块 → tail 附加块 → tail。
@@ -128,6 +129,18 @@ def plan_order(manifest: dict, args: argparse.Namespace) -> tuple:
         else:
             used_addons.append(name)
 
+    requested_skip = [name.strip() for name in (args.skip or "").split(",") if name.strip()]
+    optional = list(types[args.type].get("optional", []))
+    type_blocks = list(types[args.type].get("blocks", []))
+    skipped_optional = []
+    for name in requested_skip:
+        if name not in type_blocks:
+            fail("本类型没有块 " + name + "，可用：" + ", ".join(type_blocks))
+        if name not in optional:
+            fail("块 " + name + " 是必选块，不能关闭；可关的只有：" + (", ".join(optional) or "无"))
+        type_blocks = [block_id for block_id in type_blocks if block_id != name]
+        skipped_optional.append((name, "按 --skip 关闭"))
+
     def addon_ids(slot: str) -> list:
         return ["addon-" + name for name in used_addons if addons[name].get("slot") == slot]
 
@@ -144,12 +157,12 @@ def plan_order(manifest: dict, args: argparse.Namespace) -> tuple:
 
     order = []
     order.extend(head)
-    order.extend(types[args.type].get("blocks", []))
+    order.extend(type_blocks)
     order.extend(addon_ids("body"))
     order.extend(conditional_ids)
     order.extend(addon_ids("tail"))
     order.extend(manifest.get("tail", []))
-    return order, used_addons, skipped, conditional_ids
+    return order, used_addons, skipped, conditional_ids, skipped_optional
 
 
 def print_list(manifest: dict) -> None:
@@ -166,9 +179,11 @@ def print_list(manifest: dict) -> None:
     print("")
     print("[类型块]")
     for type_key, cfg in manifest.get("types", {}).items():
+        optional = cfg.get("optional", [])
         print("  " + type_key + " — " + cfg.get("label", ""))
         for block_id in cfg.get("blocks", []):
-            print("      " + block_id.ljust(22) + files.get(block_id, ""))
+            tag = "  可关" if block_id in optional else ""
+            print("      " + block_id.ljust(22) + files.get(block_id, "") + tag)
     print("")
     print("[附加块]")
     for name, cfg in manifest.get("addons", {}).items():
@@ -188,6 +203,7 @@ def main() -> None:
     parser.add_argument("--type", help="项目类型：skill / cli / app / docs")
     parser.add_argument("--lang", default="zh", choices=["zh", "en"], help="骨架语言，默认 zh")
     parser.add_argument("--addons", help="逗号分隔的附加块，如 ci,faq,changelog,contributing")
+    parser.add_argument("--skip", help="逗号分隔的可关块，如 cli-troubleshoot；必选块不能关")
     parser.add_argument("--star-record", action="store_true", help="装配 Star 记录条件块")
     parser.add_argument("--no-toc", action="store_true", help="不自动生成目录，保留 toc 块原文")
     parser.add_argument("--keep-notes", action="store_true", help="保留每个块的写法要点注释")
@@ -208,7 +224,7 @@ def main() -> None:
     if not args.type:
         fail("需要 --type，或用 --list 查看可用块")
 
-    order, used_addons, skipped, conditional_ids = plan_order(manifest, args)
+    order, used_addons, skipped, conditional_ids, skipped_optional = plan_order(manifest, args)
     auto_toc = not args.no_toc and "toc" in order
 
     toc_block = ""
@@ -255,6 +271,8 @@ def main() -> None:
         print("[assemble] 附加块：" + ", ".join(used_addons), file=sys.stderr)
     for name, reason in skipped:
         print("[assemble] 跳过附加块 " + name + "：" + reason, file=sys.stderr)
+    for name, reason in skipped_optional:
+        print("[assemble] 关闭可关块 " + name + "：" + reason, file=sys.stderr)
     if not conditional_ids:
         for block_id, cfg in manifest.get("conditional", {}).items():
             print("[assemble] 未装配 " + block_id + "；条件：" + cfg.get("condition", ""), file=sys.stderr)

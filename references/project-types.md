@@ -70,7 +70,7 @@
 - 参数堆成长段落，不做表；示例和真实接口名对不上。
 - 排错写成"请检查配置""确认网络正常"这种空话，读者搜不到自己的报错原文。
 
-**用哪些块**：`cli-pain` `cli-install` `cli-quickstart` `cli-usage` `cli-config` `cli-troubleshoot`（`python scripts/assemble_readme.py --type cli`）。还没有真实问题的仓库把排错块整块删掉，不编。
+**用哪些块**：`cli-pain` `cli-install` `cli-quickstart` `cli-usage` `cli-config` `cli-troubleshoot`（`python scripts/assemble_readme.py --type cli`）。排错块是可关块：还没有真实问题的仓库加 `--skip cli-troubleshoot` 关掉，不编。
 
 **参照标杆**：见 `external-cases.md` 第二组「CLI / 命令行工具」。
 

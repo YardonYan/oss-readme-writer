@@ -9,7 +9,7 @@
 > A Markdown skill for AI agents that writes READMEs, About descriptions and topics for open-source repositories, so every repo reads like it came from the same author.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-c96442.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.2.0-c96442.svg)]()
+[![Version](https://img.shields.io/badge/Version-1.2.1-c96442.svg)]()
 ![Markdown](https://img.shields.io/badge/format-markdown-6b6964.svg)
 [![Zero runtime deps](https://img.shields.io/badge/deps-zero-6b6964.svg)]()
 
@@ -92,7 +92,7 @@ One template for every project writes the wrong thing. So the README is split in
 | Kind | Count | What it does | Examples |
 | --- | --- | --- | --- |
 | Common | 6 | Head and tail skeleton every repo needs | `header` `toc` `what` `acknowledgements` `license` `footer` |
-| Type | 5–6 each | Body skeleton for each of the four project kinds, 22 in total | `skill-install` `cli-quickstart` `cli-troubleshoot` `app-start` `docs-index` |
+| Type | 5–6 each | Body skeleton for each of the four project kinds, 22 in total; the CLI troubleshooting block can be skipped | `skill-install` `cli-quickstart` `cli-troubleshoot` `app-start` `docs-index` |
 | Add-on | 4 | Mounted only when the repo qualifies | `addon-ci` `addon-faq` `addon-changelog` `addon-contributing` |
 | Conditional | 1 | Mounted only above a threshold | `star-record` |
 
@@ -103,6 +103,7 @@ python scripts/assemble_readme.py --list
 python scripts/assemble_readme.py --type skill
 python scripts/assemble_readme.py --type cli --lang en --addons ci,faq
 python scripts/assemble_readme.py --type app --star-record --out README.skeleton.md
+python scripts/assemble_readme.py --type cli --skip cli-troubleshoot
 ```
 
 The table of contents is generated from the level-two headings of the assembled blocks, with anchors derived from GitHub's rules; skipped or unmounted blocks are explained on stderr.
@@ -118,7 +119,7 @@ The block inventory and assembly order live in `blocks/manifest.json`; the rules
 | Capability | What it gives you |
 | --- | --- |
 | Block library | 33 composable blocks: 6 common, 22 type, 4 add-on, 1 conditional; both languages live in the same file so they stay parallel |
-| Assembly script | Builds a skeleton by type, language and add-ons, generates the table of contents, zero dependencies |
+| Assembly script | Builds a skeleton by type, language and add-ons, generates the table of contents, skippable blocks dropped with --skip, zero dependencies |
 | README blueprint | A 14-section order, with what to write and what to trade off; includes the Star history thresholds |
 | About formula | Chinese positioning + quantified selling points + boundary, English restated; good/bad examples |
 | Topics rules | Type / compatible tools / topic / form categories, kebab-case, with banned generic terms |

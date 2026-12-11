@@ -13,7 +13,16 @@
 
 共 33 个块：6 公共 + 22 类型（skill 5 / cli 6 / app 6 / docs 5）+ 4 附加 + 1 条件。
 
-CLI 类型单独拆了 `cli-troubleshoot` 排错块：报错原文、原因、处置三列表，加一个折叠的排查顺序。仓库还没有真实遇到过的问题时，整块删掉，不编造问题凑数。
+CLI 类型单独拆了 `cli-troubleshoot` 排错块：报错原文、原因、处置三列表，加一个折叠的排查顺序。这块是**可关块**，默认装配，用 `--skip cli-troubleshoot` 关掉；仓库还没有真实遇到过的问题就关掉，不编问题凑数。
+
+### 可关块
+
+除了「装不装由条件决定」的附加块和条件块，类型块里还有一种**可关块**：默认装机，仓库确实不需要时手动关。
+
+- 在 manifest 的类型里登记 `optional` 列表，块文件头注释标「可关（默认装配）」。
+- 脚本参数 `--skip <块 id>`，多个用逗号分隔；关了会在标准错误里留一行记录，目录同步少掉这一节。
+- 必选块不能关，关错会直接报错并列出本类型可关的块，不静默忽略。
+- 目前只有 `cli-troubleshoot` 一个可关块。判断口径：**这一类仓库不一定有、但有了明显加分的块才设可关**；每个仓库都必须有的（安装、Quick Start）保持必选，不要给读者留坑。
 
 块清单、装配顺序、适用条件都在 `blocks/manifest.json`，改装配行为只改这个文件。
 
@@ -65,6 +74,9 @@ python scripts/assemble_readme.py --type skill
 
 # 英文版 + 附加块
 python scripts/assemble_readme.py --type cli --lang en --addons ci,faq
+
+# 仓库还没有真实排错场景，关掉排错块
+python scripts/assemble_readme.py --type cli --skip cli-troubleshoot
 
 # 达标仓库加 Star 记录，写到文件
 python scripts/assemble_readme.py --type app --star-record --out README.skeleton.md
