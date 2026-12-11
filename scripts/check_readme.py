@@ -17,12 +17,17 @@ import pathlib
 import re
 import sys
 
-# 只把“待填”性质的尖括号算作占位符；合法 HTML 标签（div/summary 等）不含中文，不报错。
-PLACEHOLDER_PATTERNS = [
-    (r"<[^>]*[一-龥][^>]*>", "尖括号内中文占位符"),
-    (r"TODO", "未完成标记 TODO"),
-    (r"OWNER/REPO", "仓库名占位符 OWNER/REPO"),
-    (r"(?<!\.)\.\.\.(?!\.)", "裸省略号占位"),
+# 正则占位符：标签名以中文开头（如 <项目名>）。
+# 合法 HTML 标签（img/div/summary 等）标签名是 ASCII 字母，即使 alt 属性含中文也不报错。
+REGEX_PATTERNS = [
+    (r"<[一-龥][^>]*>", "尖括号内中文占位符"),
+]
+
+# 纯字符串标记，直接在文本中查找，避免反斜杠转义。
+LITERAL_MARKERS = [
+    ("TODO", "未完成标记 TODO"),
+    ("OWNER/REPO", "仓库名占位符 OWNER/REPO"),
+    ("...", "裸英文省略号占位"),
 ]
 
 BANNED_TOPIC_WORDS = {"awesome", "best", "tool", "software", "learning", "popular"}
@@ -32,9 +37,12 @@ def check_readme(path: str) -> list[str]:
     """扫描 README，返回残留占位符问题清单。"""
     issues: list[str] = []
     text = pathlib.Path(path).read_text(encoding="utf-8")
-    for pattern, label in PLACEHOLDER_PATTERNS:
+    for pattern, label in REGEX_PATTERNS:
         for match in re.finditer(pattern, text):
             issues.append(f"{label}: {match.group(0)}")
+    for marker, label in LITERAL_MARKERS:
+        if marker in text:
+            issues.append(f"{label}: {marker}")
     return issues
 
 
