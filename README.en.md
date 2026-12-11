@@ -155,22 +155,38 @@ It prints `RESULT: PASS` when clean, and lists every issue with exit code 1 othe
 
 ## Acknowledgments
 
-The writing patterns draw on open-source projects maintained by enterprises and professional organizations below. Only their organization and expression are referenced; no original text, screenshots or assets are copied.
+References are grouped by project type; match the group to what you are writing. The full list is in `references/external-cases.md`. Only organization and expression are referenced; no original text, screenshots or assets are copied.
+
+**Agent Skill / Collection**
 
 | Project | Maintainer | What was borrowed |
 | --- | --- | --- |
-| React | Meta | One-line positioning; parallel install paths; examples and docs in one place |
-| Next.js | Vercel | Benefit comparison; one-command quick start; platform integration notes |
-| Tailwind CSS | Tailwind Labs | Brand header; feature grouping; config and demo layout |
+| claude-plugins-official | Anthropic official | Official directory: indexed by category, each entry notes its capability and compatible tools |
+| agents | Community (wshobson) | Written once in Markdown for many agents; agents/skills/commands layout with a compatibility table |
+| awesome-agent-skills | Community (VoltAgent) | Skill index: categorized entries, one-line note, compatible tools |
+
+**CLI / Command-line Tool**
+
+| Project | Maintainer | What was borrowed |
+| --- | --- | --- |
+| jq | jqlang community | Command plus expected output first, examples on real data |
+| Homebrew | Homebrew team | One-command install, platform support table, explicit contribution and license |
+
+**Application / System / Framework**
+
+| Project | Maintainer | What was borrowed |
+| --- | --- | --- |
+| Grafana | Grafana Labs | Screenshot proof, plugin ecosystem, build and contribution guide |
+| LibreChat | Community (LibreChat-AI) | Self-hosted multi-user: feature list, dependencies, step-by-step startup and roles |
 | Django | Django Software Foundation | Layered sections; install, tutorial, docs and contribution in their own places |
-| Flask | Pallets | Minimal header; examples first; version and navigation clarity |
-| FastAPI | Community (tiangolo) | Icon-accented features; stack list; interactive docs entry |
-| Prisma | Prisma | Feature tables; client examples; ecosystem links |
-| LangChain | LangChain AI | Modular navigation; examples and versioning layered apart |
-| Homebrew | Homebrew team | One-command install; platform support table; explicit license |
-| Grafana | Grafana Labs | Screenshot proof; plugin ecosystem; contribution guide |
-| scikit-learn | scikit-learn community | Capability matrix; install and docs; citation conventions |
-| Helm | CNCF | Concept navigation; install commands; architecture and community norms |
+| React | Meta | One-line positioning; parallel install paths; examples and docs in one place |
+
+**Documentation / Template / Collection**
+
+| Project | Maintainer | What was borrowed |
+| --- | --- | --- |
+| create-t3-app | t3-oss | One command across package managers; setup choices and follow-up docs entry |
+| awesome-claude-code | Community (hesreallyhim) | Awesome index: categorized entries with a one-line note and clear reuse path |
 
 ## License
 
