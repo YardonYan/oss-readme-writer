@@ -9,7 +9,7 @@
 > 为要开源到 GitHub 的项目写 README、About 描述和 topics 标签，让不同仓库的门面读起来是同一个作者的手笔。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-c96442.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.3.1-c96442.svg)]()
+[![Version](https://img.shields.io/badge/Version-1.3.2-c96442.svg)]()
 ![Markdown](https://img.shields.io/badge/format-markdown-6b6964.svg)
 [![Zero runtime deps](https://img.shields.io/badge/deps-zero-6b6964.svg)]()
 
@@ -169,7 +169,12 @@ cp -R oss-readme-writer /path/to/your/skills/
 
 ## 样例片段
 
-骨架之外给一份填好的成品：`examples/cli-readme-example.md` 是一个虚构 CLI 工具的完整 README（含英文版），从封面到页脚按本技能的规范写完，并且自己通过了 `check_readme.py` 的全部检查。不确定某节该写多长、表格该几列，直接对照它。
+骨架之外给两份填好的成品：
+
+- `examples/cli-readme-example.md` — 虚构 CLI 工具 `repo-scan` 的完整 README，带真实命令输出、参数表、配置与排错。
+- `examples/skill-readme-example.md` — 虚构技能包 `weekly-digest` 的完整 README，示范三条安装路径、触发语、兼容表与边界。
+
+两份都有英文版，且都通过了 `check_readme.py` 的全部检查。不确定某节该写多长、表格该几列，直接对照它们。
 
 `examples/about-snippets.md` 则给了四类项目各一条成品 About 和对应 README 侧重：
 
@@ -187,6 +192,7 @@ oss-readme-writer/
 ├── README.md                       # 本文件（中文）
 ├── README.en.md                    # 英文平行版本
 ├── CHANGELOG.md                    # 版本变更记录
+├── CONTRIBUTING.md                 # 贡献指南：改块三步与提交前自检
 ├── blocks/
 │   ├── manifest.json               # 块清单：归属、位置、触发条件
 │   ├── common/                     # 公共块：header / toc / what / star-record / 致谢 / 许可证 / 页脚
@@ -202,11 +208,14 @@ oss-readme-writer/
 │   ├── pipeline.svg                # 装配流程图
 │   ├── block-stack.svg             # 块拼装示意图
 │   ├── blueprint-layers.svg        # 章节分层图
+│   ├── skill-anatomy.svg           # 技能包结构图
 │   ├── illustration-rules.md       # 插画与图示规范
 │   └── README-template.md          # 单文件兜底骨架
 ├── examples/
 │   ├── cli-readme-example.md       # CLI 类成品 README 示例（中文）
 │   ├── cli-readme-example.en.md    # 同上的英文版
+│   ├── skill-readme-example.md     # 技能包类成品 README 示例（中文）
+│   ├── skill-readme-example.en.md  # 同上的英文版
 │   └── about-snippets.md           # 四类 About 成品样例
 ├── scripts/
 │   ├── assemble_readme.py          # 块装配脚本

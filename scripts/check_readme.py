@@ -52,6 +52,17 @@ def read_text(path: str) -> str:
     return pathlib.Path(path).read_text(encoding="utf-8")
 
 
+def body_lines(text: str):
+    """逐行产出代码围栏之外的内容；围栏里的 # 标题不是真标题。"""
+    in_fence = False
+    for line in text.split(LN):
+        if line.strip().startswith(FENCE):
+            in_fence = not in_fence
+            continue
+        if not in_fence:
+            yield line
+
+
 def github_anchor(title: str, seen: dict) -> str:
     """按 GitHub 规则推算标题锚点，重复标题追加 -1、-2。"""
     chars = []
@@ -115,7 +126,7 @@ def headings_and_anchors(text: str) -> tuple:
     anchors = []
     level2 = []
     toc_title = None
-    for line in text.split(LN):
+    for line in body_lines(text):
         if not line.startswith("## ") and not line.startswith("### "):
             continue
         title = line.lstrip("#").strip()
@@ -133,7 +144,7 @@ def check_toc(text: str) -> list[str]:
     issues: list[str] = []
     anchors, _, toc_title = headings_and_anchors(text)
     entries = []
-    for line in text.split(LN):
+    for line in body_lines(text):
         match = LINK_TOC.match(line)
         if match:
             entries.append((match.group(1).strip(), match.group(2).strip()))
@@ -171,7 +182,7 @@ def check_readme(path: str) -> list[str]:
 def structure_of(path: str) -> dict:
     text = read_text(path)
     levels = []
-    for line in text.split(LN):
+    for line in body_lines(text):
         if line.startswith("## "):
             levels.append("##")
         elif line.startswith("### "):
@@ -179,7 +190,7 @@ def structure_of(path: str) -> dict:
     return {
         "levels": levels,
         "images": len(LINK_IMG_MD.findall(text)) + len(re.findall(r"<img ", text)),
-        "tables": sum(1 for line in text.split(LN) if line.startswith("| ---")),
+        "tables": sum(1 for line in body_lines(text) if line.startswith("| ---")),
     }
 
 

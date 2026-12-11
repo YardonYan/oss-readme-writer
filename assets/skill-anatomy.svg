@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" role="img" aria-label="技能包组成示意：SKILL.md 定义触发与流程，references 放分场景细则，assets 放模板与图，scripts 放可跑的工具">
+  <rect x="0" y="0" width="1200" height="420" rx="18" fill="#fafaf7" stroke="#e8e5df" stroke-width="2"/>
+  <text x="48" y="60" font-size="22" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">一个技能包里有什么</text>
+  <text x="48" y="90" font-size="14" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">四个部分各管一件事：什么时候用、细则查哪、模板取哪、工具跑什么</text>
+
+  <rect x="48" y="118" width="258" height="196" rx="14" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="68" y="150" font-size="15" font-weight="700" fill="#1a1916" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">SKILL.md</text>
+  <text x="68" y="180" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">触发条件与主流程</text>
+  <text x="68" y="202" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">六步以内，每步一个动作</text>
+  <text x="68" y="240" font-size="12" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">读者最先看这页</text>
+  <text x="68" y="282" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">太长就下沉到 references</text>
+
+  <rect x="330" y="118" width="258" height="196" rx="14" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="350" y="150" font-size="15" font-weight="700" fill="#1a1916" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">references/</text>
+  <text x="350" y="180" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">分场景的细则与口径</text>
+  <text x="350" y="202" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">一个主题一个文件</text>
+  <text x="350" y="240" font-size="12" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">按需加载，不一次塞满</text>
+  <text x="350" y="282" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">正反例比形容词有用</text>
+
+  <rect x="612" y="118" width="258" height="196" rx="14" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="632" y="150" font-size="15" font-weight="700" fill="#1a1916" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">assets/</text>
+  <text x="632" y="180" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">模板、示意图、样例</text>
+  <text x="632" y="202" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">能复制走就能用起来</text>
+  <text x="632" y="240" font-size="12" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">图要承载信息</text>
+  <text x="632" y="282" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">不引外部字体与素材</text>
+
+  <rect x="894" y="118" width="258" height="196" rx="14" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="914" y="150" font-size="15" font-weight="700" fill="#1a1916" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">scripts/</text>
+  <text x="914" y="180" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">能直接跑的工具</text>
+  <text x="914" y="202" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">零依赖优先，一个脚本一件事</text>
+  <text x="914" y="240" font-size="12" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">有报错信息才像成品</text>
+  <text x="914" y="282" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">退出码要能被 CI 读</text>
+
+  <rect x="48" y="342" width="1104" height="50" rx="12" fill="#C0A276" fill-opacity="0.14" stroke="#C0A276" stroke-dasharray="5 4"/>
+  <text x="72" y="373" font-size="14" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">一句话需求 → 命中触发语 → 按 SKILL.md 走流程 → 产出文件与说明，缺一环读者就用不起来</text>
+</svg>

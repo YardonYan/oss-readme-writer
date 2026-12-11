@@ -1,0 +1,11 @@
+# 统一换行符，避免 Windows 上 CRLF 抖动
+* text=auto eol=lf
+
+# 二进制与图片不做换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary

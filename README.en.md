@@ -9,7 +9,7 @@
 > A Markdown skill for AI agents that writes READMEs, About descriptions and topics for open-source repositories, so every repo reads like it came from the same author.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-c96442.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.3.1-c96442.svg)]()
+[![Version](https://img.shields.io/badge/Version-1.3.2-c96442.svg)]()
 ![Markdown](https://img.shields.io/badge/format-markdown-6b6964.svg)
 [![Zero runtime deps](https://img.shields.io/badge/deps-zero-6b6964.svg)]()
 
@@ -169,7 +169,12 @@ You can also open the files under `references/` and follow the rules without mou
 
 ## Sample snippets
 
-Beyond skeletons, there is a finished one: `examples/cli-readme-example.md` is a complete README for a fictional CLI tool (English version alongside it), written to this skill's rules and passing every `check_readme.py` check itself. When you are unsure how long a section should be or how many columns a table needs, read it side by side.
+Two finished examples, beyond the skeletons:
+
+- `examples/cli-readme-example.md` — a full README for a fictional CLI tool, `repo-scan`, with real command output, flags, configuration and troubleshooting.
+- `examples/skill-readme-example.md` — a full README for a fictional skill package, `weekly-digest`, showing three install paths, trigger phrasing, a compatibility table and scope.
+
+Both ship an English version and both pass every `check_readme.py` check. When you are unsure how long a section should be or how many columns a table needs, read them side by side.
 
 `examples/about-snippets.md` holds a finished About and its README emphasis for each of the four types, ready to adapt:
 
@@ -187,6 +192,7 @@ oss-readme-writer/
 ├── README.md                       # Chinese version
 ├── README.en.md                    # This file (English)
 ├── CHANGELOG.md                    # Version history
+├── CONTRIBUTING.md                 # Contribution guide: three steps to add a block
 ├── blocks/
 │   ├── manifest.json               # Block inventory: group, slot, conditions
 │   ├── common/                     # Common blocks: header / toc / what / star-record / acknowledgements / license / footer
@@ -202,11 +208,14 @@ oss-readme-writer/
 │   ├── pipeline.svg                # Assembly flow diagram
 │   ├── block-stack.svg             # Block assembly diagram
 │   ├── blueprint-layers.svg        # Section layering diagram
+│   ├── skill-anatomy.svg           # Skill package anatomy diagram
 │   ├── illustration-rules.md       # Illustration and diagram rules
 │   └── README-template.md          # Single-file fallback skeleton
 ├── examples/
 │   ├── cli-readme-example.md       # Finished CLI README (Chinese)
 │   ├── cli-readme-example.en.md    # Same example in English
+│   ├── skill-readme-example.md     # Finished skill package README (Chinese)
+│   ├── skill-readme-example.en.md  # Same example in English
 │   └── about-snippets.md           # Finished About samples per type
 ├── scripts/
 │   ├── assemble_readme.py          # Block assembly script

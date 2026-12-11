@@ -1,0 +1,12 @@
+#!/bin/sh
+# 可选的本地守卫：push 前跑一遍自检。启用方式：git config core.hooksPath .githooks
+# 只检查结构，不联网，不修改任何文件。
+
+echo "[pre-push] 跑交付前自检…"
+if ! python scripts/check_readme.py --all . >/dev/null 2>&1; then
+  echo "[pre-push] 自检不通过，推送已阻止。查看详情：" >&2
+  echo "           python scripts/check_readme.py --all ." >&2
+  exit 1
+fi
+echo "[pre-push] 通过"
+exit 0

@@ -42,7 +42,7 @@ description: 为要开源到 GitHub 的项目撰写 README 与 About 栏（仓�
 - `references/external-cases.md` — 按四类项目分组的标杆案例：技能包 / CLI / 应用系统 / 合集，各自写法参照、外链与致谢。
 - `assets/illustration-rules.md` — 插画与图示规范：配几张图、SVG 手写规范、截图纪律、禁止清单。
 - `assets/README-template.md` — 单文件兜底骨架，不跑脚本时直接套用。
-- `examples/cli-readme-example.md` — CLI 类成品 README（含英文版），示范每节写多长、表格几列，本身通过自检。
+- `examples/cli-readme-example.md`、`examples/skill-readme-example.md` — CLI 与技能包两类成品 README（各带英文版），示范每节写多长、表格几列，本身通过自检。
 - `scripts/check_readme.py` — 交付前自检：README 完整性（占位符、断图、锚点、围栏、目录）、中英平行、块库一致性、About 与 topics。
 
 ## 不适用

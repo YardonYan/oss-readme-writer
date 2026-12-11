@@ -2,6 +2,19 @@
 
 版本号按语义化版本；只记对外可见的规则、块、脚本与示例变化，不记措辞微调。
 
+## [1.3.2] - 2026-12-11
+
+### 新增
+
+- `examples/skill-readme-example.md` 与英文版：技能包类型成品 README（三条安装路径、触发语、兼容表、边界）。
+- `assets/skill-anatomy.svg`：技能包结构图（SKILL.md / references / assets / scripts 各管什么）。
+- `CONTRIBUTING.md`：改块三步、提交前自检、不接受的改动。
+- `.githooks/pre-push` 可选本地钩子 + `.gitattributes`（统一 LF）、`.gitignore`。
+
+### 修复
+
+- `check_readme.py` 把代码围栏里的 `## 标题` 当成真标题，导致示例里贴 Markdown 输出会误报「二级标题没进目录」；改为只统计围栏外的标题。
+
 ## [1.3.1] - 2026-12-11
 
 ### 新增
