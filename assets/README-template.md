@@ -1,5 +1,8 @@
 <div align="center">
 
+<!-- 回到顶部锚点：页脚 #readme-top 必须指向这里；没有这个空锚点，回到顶部链接点击无效 -->
+<a id="readme-top"></a>
+
 <!-- hero 横幅：assets/hero.svg 或截图，宽度 100%；无素材时先删图，不占位空链接 -->
 <img src="assets/hero.svg" alt="项目横幅" width="100%" />
 
