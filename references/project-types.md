@@ -45,6 +45,8 @@
 - 安装章节只给一句 clone，不交代各工具 skills 目录放哪、`SKILL.md` 要在目录根部。
 - 漏掉"不支持技能加载时怎么办"的兜底路径。
 
+**用哪些块**：`skill-positioning` `skill-catalog` `skill-install` `skill-compat` `skill-triggers`（`python scripts/assemble_readme.py --type skill`）。
+
 **参照标杆**：见 `external-cases.md` 第一组「Agent Skill 技能包 / 合集」。
 
 ### 2. CLI / 命令行工具
@@ -65,6 +67,8 @@
 
 - Quick Start 只写"运行本工具"，不给可复制命令和输出。
 - 参数堆成长段落，不做表；示例和真实接口名对不上。
+
+**用哪些块**：`cli-pain` `cli-install` `cli-quickstart` `cli-usage` `cli-config`（`python scripts/assemble_readme.py --type cli`）。
 
 **参照标杆**：见 `external-cases.md` 第二组「CLI / 命令行工具」。
 
@@ -89,6 +93,8 @@
 - 启动步骤跳步，缺数据库或环境变量前提，新人跟一遍跑不起来。
 - 把内部地址、真实账号、密钥写进公开 README。
 
+**用哪些块**：`app-value` `app-stack` `app-env` `app-start` `app-demo` `app-deploy`（`python scripts/assemble_readme.py --type app`）。
+
 **参照标杆**：见 `external-cases.md` 第三组「应用 / 系统 / 框架库」。
 
 ### 4. 文档 / 模板 / 合集仓库
@@ -109,6 +115,8 @@
 - 只放一串链接，没有一句话说明每条解决什么。
 - 标签与 topics 不一致；混入与主题无关的热门词。
 
+**用哪些块**：`docs-usage` `docs-index` `docs-cards` `docs-example` `docs-contribute`（`python scripts/assemble_readme.py --type docs`）。
+
 **参照标杆**：见 `external-cases.md` 第四组「文档 / 模板 / 合集」。
 
 ## 四、分型后仍不变的基线
@@ -120,4 +128,5 @@
 - 能力与对照信息一律表格化。
 - 去 AI 味黑话，每句承载信息。
 - 诚实标注：未验证、未覆盖、不适用的地方单列。
-- 徽章只留信任项；无素材不挂空图；新项目 0 star 省掉 Star History。
+- 徽章只留信任项；无素材不挂空图。
+- Star 记录是条件块：star >= 100、公开满 3 个月仍在增长，或合集类放宽到 50 才装；不达标整块省略，阈值见 `readme-blueprint.md`。

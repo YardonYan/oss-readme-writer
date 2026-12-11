@@ -2,6 +2,19 @@
 
 每节给出：写什么、怎么写、个人基线取舍。顺序与 `assets/README-template.md` 一致。通行做法参考了高 star 仓库的共性：视觉证明前置、30 秒可上手、特性可扫读、渐进披露（顶部给价值，细节往下沉）。
 
+本文件讲每节写什么；可直接拼装的骨架在 `blocks/`，装配规则见 `references/block-system.md`。
+
+| 蓝图章节 | 对应块 |
+| --- | --- |
+| 1–2 头部与引言 | `common/header.md` |
+| 3 目录 | `common/toc.md`（装配时按二级标题自动生成） |
+| 4 这是什么 | `common/what.md` |
+| 5–11 正文各节 | 类型块：`skill/` `cli/` `app/` `docs/` 各取一组 |
+| Star 记录 | `common/star-record.md`（条件块） |
+| 12 致谢 | `common/acknowledgements.md` |
+| 13 许可证 | `common/license.md` |
+| 14 页脚 | `common/footer.md` |
+
 ## 1. 居中头部
 
 **写什么**：hero 横幅插画 → 项目名/加粗标语 → 信任徽章行 → 分类标签徽章 → 多语言切换。
@@ -89,15 +102,24 @@
 - 标题写读者会遇到的现象（检索导向），不写结论式标题。
 - 每条给编号步骤与可复制命令；排查顺序从常见到罕见。
 
-## Star 记录（可选）
+## Star 记录（条件块）
 
-**写什么**：一段求 Star 引导 + Star 历史趋势图。
+对应块 `blocks/common/star-record.md`，装配时加 `--star-record`。
 
-**怎么写**：
-- 标题配星星图标，一句简短引导（如「如果本项目对你有帮助，请点个 Star 支持」）。
-- 嵌入 star-history.com 趋势图：图片地址 `https://api.star-history.com/svg?repos=OWNER/REPO&type=Date`，点击跳转 `https://star-history.com/#OWNER/REPO&Date`；把 `OWNER/REPO` 换成实际仓库名。
-- 适用：公开、已积累一定 star 的项目；全新仓库 star 为 0 时可省略，不必硬挂。
+**触发条件，满足任一才加**
+
+- star >= 100，曲线有起伏可看；
+- 仓库公开满 3 个月且 star 仍在增长；
+- 合集 / 索引类仓库，star 曲线本身就是社区认可度证明，可放宽到 50。
+
+**不满足就整块省略**：0 star 挂一条空曲线比不挂更难看。这种情况只在头部徽章行留一个动态 star 徽章，或干脆不提 star。
+
+**怎么写**
+
+- 标题配星星图标，一句简短引导（如「如果这个项目对你有帮助，点个 Star 支持一下」），不跪求、不夸大。
+- 嵌入 star-history.com 趋势图：图片地址 `https://api.star-history.com/svg?repos=OWNER/REPO&type=Date`，点击跳转 `https://star-history.com/#OWNER/REPO&Date`；深色模式另给一条 `&theme=dark` 的 `<source>`，用 `<picture>` 包住。
 - 趋势图由第三方 star-history.com 生成，图上自带其水印，不改动图片本身。
+- 不把 star 数写进 About 描述，也不在正文里报具体数字（会过期）。
 
 ## 12. 致谢 / 参考项目
 
