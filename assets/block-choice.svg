@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" role="img" aria-label="选块决策图：先判项目类型，再从四组类型块里取一组，附加块与条件块按需叠加">
+  <rect x="0" y="0" width="1200" height="600" rx="18" fill="#fafaf7" stroke="#e8e5df" stroke-width="2"/>
+  <text x="48" y="62" font-size="22" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">先判类型，再取块</text>
+  <text x="48" y="92" font-size="14" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">同一个技能服务四类仓库，装配命令和块数不一样，选错类型是门面写偏的主因</text>
+
+  <rect x="48" y="112" width="1104" height="56" rx="12" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="72" y="146" font-size="15" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">第一问：主产物是什么？规则与提示词 / 一条命令 / 可运行服务 / 可复制素材</text>
+
+  <rect x="48" y="196" width="258" height="268" rx="14" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="68" y="228" font-size="16" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">Agent 技能包</text>
+  <text x="68" y="254" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">产物：规则与提示词</text>
+  <text x="68" y="288" font-size="12" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">读者先问</text>
+  <text x="68" y="310" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">能不能装进常用 Agent</text>
+  <text x="68" y="330" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">什么时候触发、产出什么</text>
+  <text x="68" y="378" font-size="15" font-weight="700" fill="#8B5E34" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">5 个类型块</text>
+  <rect x="68" y="396" width="218" height="28" rx="8" fill="#C0A276" fill-opacity="0.16"/>
+  <text x="82" y="415" font-size="13" fill="#1a1916" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">--type skill</text>
+  <text x="68" y="446" font-size="12" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">定位 · 清单 · 安装 · 兼容 · 触发</text>
+
+  <rect x="330" y="196" width="258" height="268" rx="14" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="350" y="228" font-size="16" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">CLI 命令行工具</text>
+  <text x="350" y="254" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">产物：一条可执行命令</text>
+  <text x="350" y="288" font-size="12" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">读者先问</text>
+  <text x="350" y="310" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">装完能不能一条命令跑通</text>
+  <text x="350" y="330" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">参数怎么用、报错怎么办</text>
+  <text x="350" y="378" font-size="15" font-weight="700" fill="#8B5E34" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">6 个类型块</text>
+  <rect x="350" y="396" width="218" height="28" rx="8" fill="#C0A276" fill-opacity="0.16"/>
+  <text x="364" y="415" font-size="13" fill="#1a1916" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">--type cli</text>
+  <text x="350" y="446" font-size="12" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">痛点 · 安装 · 上手 · 用法 · 排错</text>
+
+  <rect x="612" y="196" width="258" height="268" rx="14" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="632" y="228" font-size="16" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">应用 / 管理系统</text>
+  <text x="632" y="254" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">产物：可运行服务</text>
+  <text x="632" y="288" font-size="12" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">读者先问</text>
+  <text x="632" y="310" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">怎么在自己机器上跑起来</text>
+  <text x="632" y="330" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">架构、账号权限、怎么部署</text>
+  <text x="632" y="378" font-size="15" font-weight="700" fill="#8B5E34" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">6 个类型块</text>
+  <rect x="632" y="396" width="218" height="28" rx="8" fill="#C0A276" fill-opacity="0.16"/>
+  <text x="646" y="415" font-size="13" fill="#1a1916" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">--type app</text>
+  <text x="632" y="446" font-size="12" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">价值 · 架构 · 启动 · 演示 · 部署</text>
+
+  <rect x="894" y="196" width="258" height="268" rx="14" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="914" y="228" font-size="16" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">文档 / 模板 / 合集</text>
+  <text x="914" y="254" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">产物：可复制素材</text>
+  <text x="914" y="288" font-size="12" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">读者先问</text>
+  <text x="914" y="310" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">里面有哪些条目</text>
+  <text x="914" y="330" font-size="13" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">怎么取用、怎么贡献</text>
+  <text x="914" y="378" font-size="15" font-weight="700" fill="#8B5E34" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">5 个类型块</text>
+  <rect x="914" y="396" width="218" height="28" rx="8" fill="#C0A276" fill-opacity="0.16"/>
+  <text x="928" y="415" font-size="13" fill="#1a1916" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">--type docs</text>
+  <text x="914" y="446" font-size="12" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">取用 · 索引 · 卡片 · 示例 · 贡献</text>
+
+  <rect x="48" y="490" width="1104" height="72" rx="12" fill="#ffffff" stroke="#e8e5df" stroke-dasharray="5 4"/>
+  <text x="72" y="520" font-size="14" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">第二问：仓库还有别的特征吗？有就叠附加块，达标才叠条件块</text>
+  <text x="72" y="544" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">附加块：ci · faq · changelog · contributing（docs 已内置贡献块，自动跳过）</text>
+  <text x="1152" y="544" text-anchor="end" font-size="13" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">条件块：star-record，star ≥ 100 才装</text>
+</svg>

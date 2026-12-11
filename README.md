@@ -9,7 +9,7 @@
 > 为要开源到 GitHub 的项目写 README、About 描述和 topics 标签，让不同仓库的门面读起来是同一个作者的手笔。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-c96442.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.1.0-c96442.svg)]()
+[![Version](https://img.shields.io/badge/Version-1.2.0-c96442.svg)]()
 ![Markdown](https://img.shields.io/badge/format-markdown-6b6964.svg)
 [![Zero runtime deps](https://img.shields.io/badge/deps-zero-6b6964.svg)]()
 
@@ -39,7 +39,7 @@
 - **门面割裂**：README 的卖点和 About 简介、topics 标签对不上。
 - **一套模板套所有项目**：技能包、CLI、管理系统、合集仓库，读者想看的东西并不一样。
 
-oss-readme-writer 是一套 Markdown 规范加一个块库，给 AI Agent 写开源门面时套用：先判项目类型，再按类型拼块出骨架，定 About，填充成稿，最后跑自检。它本身不含可运行程序，是规则、32 个可拼装块、范例和两个零依赖脚本。
+oss-readme-writer 是一套 Markdown 规范加一个块库，给 AI Agent 写开源门面时套用：先判项目类型，再按类型拼块出骨架，定 About，填充成稿，最后跑自检。它本身不含可运行程序，是规则、33 个可拼装块、范例和两个零依赖脚本。
 
 **流程**
 
@@ -61,7 +61,7 @@ oss-readme-writer 是一套 Markdown 规范加一个块库，给 AI Agent 写开
 | 类型 | 读者最关心 | README 重心 |
 | --- | --- | --- |
 | Agent 技能包 | 能不能装进常用 Agent、何时触发、产出什么、边界 | 触发场景 → 内含规则 → 三条安装路径 → 兼容工具 |
-| CLI 工具 | 能不能一条命令跑通、常用怎么用、有什么参数 | 痛点 → 安装 → Quick Start（命令 + 输出）→ 示例 → 结构 |
+| CLI 工具 | 能不能一条命令跑通、常用怎么用、报错怎么办 | 痛点 → 安装 → Quick Start（命令 + 输出）→ 用法 → 配置 → 排错 |
 | 应用 / 管理系统 | 怎么跑起来、技术栈架构、账号权限、如何部署 | 价值 → 架构依赖 → 分步启动 → 截图 → 部署配置 |
 | 文档 / 合集 | 有哪些条目、各自做什么、怎么取用 | 分类索引 → 条目卡片 → 最小示例 → 贡献规则 |
 
@@ -70,6 +70,14 @@ oss-readme-writer 是一套 Markdown 规范加一个块库，给 AI Agent 写开
 ## 块化装配
 
 一份模板套所有项目会写偏。所以 README 被拆成块：公共块管头尾骨架，类型块管四类项目的正文差异，附加块按条件加，条件块达标才装。
+
+**先判类型，再取块**
+
+<p align="center">
+<img src="./assets/block-choice.svg" alt="选块决策图：四类项目各取一组类型块，附加块与条件块按需叠加" width="100%" />
+</p>
+
+**装配流程**
 
 <p align="center">
 <img src="./assets/pipeline.svg" alt="块化装配流程：盘点素材、判类型、选块、填充内容、自检交付" width="100%" />
@@ -84,7 +92,7 @@ oss-readme-writer 是一套 Markdown 规范加一个块库，给 AI Agent 写开
 | 类别 | 数量 | 作用 | 例子 |
 | --- | --- | --- | --- |
 | 公共块 | 6 | 每个仓库都要的头尾骨架 | `header` `toc` `what` `acknowledgements` `license` `footer` |
-| 类型块 | 5–6 / 类 | 四类项目各自的正文骨架 | `skill-install` `cli-quickstart` `app-start` `docs-index` |
+| 类型块 | 5–6 / 类 | 四类项目各自的正文骨架，共 22 个 | `skill-install` `cli-quickstart` `cli-troubleshoot` `app-start` `docs-index` |
 | 附加块 | 4 | 仓库满足条件才加 | `addon-ci` `addon-faq` `addon-changelog` `addon-contributing` |
 | 条件块 | 1 | 达标才装 | `star-record` |
 
@@ -109,16 +117,22 @@ Star 趋势图不是想挂就挂，满足任一条件才装：star >= 100；仓�
 
 | 能力 | 说明 |
 | --- | --- |
-| 块库 | 32 个可拼装块：6 公共 + 21 类型 + 4 附加 + 1 条件，中英两版写在同一文件里保持平行 |
+| 块库 | 33 个可拼装块：6 公共 + 22 类型 + 4 附加 + 1 条件，中英两版写在同一文件里保持平行 |
 | 装配脚本 | 按类型、语言、附加块拼出骨架，自动生成目录，零依赖 |
 | README 蓝图 | 14 节组织顺序，每节写什么、怎么取舍；含 Star 记录触发阈值 |
 | About 公式 | 中文定位 + 量化卖点 + 边界，英文同义复述；附正反例 |
 | topics 规则 | 类型 / 兼容工具 / 主题 / 形态四类，kebab-case，附禁用泛词 |
 | 风格基线 | 口吻纪律、去 AI 味黑话表、配色字体令牌、徽章与折叠规范 |
 | 分型分流 | 四类项目各自的章节侧重、用哪些块、典型误区与参照标杆 |
-| 插画规范 | 配几张图、SVG 手写规范、截图纪律、禁止清单 |
+| 插画规范 | 2–6 张图的上限逻辑、排序规则、SVG 手写规范、截图纪律、禁止清单 |
 | 范例片段 | 四类项目的 About 成品样例与最小输入输出对照 |
 | 自检脚本 | 零依赖 Python 脚本，拦残留占位符、About 格式与 topics 违规 |
+
+**章节按三层排，不按作者想到的顺序排**
+
+<p align="center">
+<img src="./assets/blueprint-layers.svg" alt="章节蓝图分层：30 秒判断、3 分钟验证、要用时查细节" width="100%" />
+</p>
 
 ## 安装与使用
 
@@ -172,16 +186,18 @@ oss-readme-writer/
 ├── blocks/
 │   ├── manifest.json               # 块清单：归属、位置、触发条件
 │   ├── common/                     # 公共块：header / toc / what / star-record / 致谢 / 许可证 / 页脚
-│   ├── skill/                      # 技能包类型块
-│   ├── cli/                        # CLI 类型块
-│   ├── app/                        # 应用系统类型块
-│   ├── docs/                       # 文档合集类型块
+│   ├── skill/                      # 技能包类型块（5）
+│   ├── cli/                        # CLI 类型块（6，含排错）
+│   ├── app/                        # 应用系统类型块（6）
+│   ├── docs/                       # 文档合集类型块（5）
 │   └── addons/                     # 条件附加块：ci / faq / changelog / contributing
 ├── assets/
 │   ├── hero.svg                    # 封面横幅
 │   ├── type-map.svg                # 项目类型分型图
+│   ├── block-choice.svg            # 选块决策图
 │   ├── pipeline.svg                # 装配流程图
 │   ├── block-stack.svg             # 块拼装示意图
+│   ├── blueprint-layers.svg        # 章节分层图
 │   ├── illustration-rules.md       # 插画与图示规范
 │   └── README-template.md          # 单文件兜底骨架
 ├── examples/

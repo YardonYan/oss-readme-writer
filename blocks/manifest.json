@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "note": "块清单：装配顺序 = head → head 附加块 → 类型块 → body 附加块 → 条件块 → tail 附加块 → tail。脚本 scripts/assemble_readme.py 按本文件拼装。",
   "head": ["header", "toc", "what"],
   "tail": ["acknowledgements", "license", "footer"],
@@ -31,7 +31,8 @@
         "cli-install",
         "cli-quickstart",
         "cli-usage",
-        "cli-config"
+        "cli-config",
+        "cli-troubleshoot"
       ]
     },
     "app": {
@@ -98,6 +99,7 @@
     "cli-quickstart": "cli/cli-quickstart.md",
     "cli-usage": "cli/cli-usage.md",
     "cli-config": "cli/cli-config.md",
+    "cli-troubleshoot": "cli/cli-troubleshoot.md",
     "app-value": "app/app-value.md",
     "app-stack": "app/app-stack.md",
     "app-env": "app/app-env.md",

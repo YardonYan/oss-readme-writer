@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" role="img" aria-label="章节蓝图分层图：三层渐进披露，30 秒判断价值、3 分钟判断可用、真要用时再看细节">
+  <rect x="0" y="0" width="1200" height="560" rx="18" fill="#fafaf7" stroke="#e8e5df" stroke-width="2"/>
+  <text x="48" y="62" font-size="22" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">章节按三层渐进披露</text>
+  <text x="48" y="92" font-size="14" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">越往下读的人越少：先给判断依据，再给上手路径，细节沉到底部</text>
+
+  <text x="48" y="146" font-size="13" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">第 1 层</text>
+  <text x="48" y="176" font-size="17" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">30 秒判断</text>
+  <text x="48" y="200" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">值不值得往下读</text>
+
+  <rect x="200" y="126" width="952" height="96" rx="12" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="224" y="160" font-size="15" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">先让人决定要不要继续看</text>
+  <text x="224" y="190" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">封面横幅 · 一句话价值主张 · 3–4 个信任徽章 · 分类标签 · 目录</text>
+
+  <text x="48" y="286" font-size="13" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">第 2 层</text>
+  <text x="48" y="316" font-size="17" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">3 分钟验证</text>
+  <text x="48" y="340" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">能不能真的跑起来</text>
+
+  <rect x="200" y="266" width="764" height="96" rx="12" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="224" y="300" font-size="15" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">再让人相信能上手</text>
+  <text x="224" y="330" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">安装路径 · Quick Start（命令 + 预期输出）· 核心能力表 · 演示截图</text>
+
+  <text x="48" y="426" font-size="13" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">第 3 层</text>
+  <text x="48" y="456" font-size="17" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">要用时查</text>
+  <text x="48" y="480" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">细节沉底或折叠</text>
+
+  <rect x="200" y="406" width="616" height="96" rx="12" fill="#ffffff" stroke="#e8e5df"/>
+  <text x="224" y="440" font-size="15" font-weight="700" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">最后给细节与边界</text>
+  <text x="224" y="470" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">参数与配置 · 排错 · 部署 · 边界 · 致谢 · 许可证</text>
+
+  <text x="48" y="532" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">这套分层就是块的装配顺序：公共块先给判断，类型块给上手，附加块与条件块接细节。</text>
+</svg>

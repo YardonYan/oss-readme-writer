@@ -17,7 +17,7 @@ description: 为要开源到 GitHub 的项目撰写 README 与 About 栏（仓�
 2. **判项目类型**：对照 `references/project-types.md` 归入 Agent 技能包 / CLI 工具 / 应用系统 / 文档合集；跨类型按主产物归类。
 3. **选块装配**：跑 `python scripts/assemble_readme.py --type <类型> --lang zh|en` 拼出骨架；仓库满足条件时加 `--addons ci,faq,changelog,contributing`，Star 记录达标才加 `--star-record`。规则见 `references/block-system.md`。
 4. **先定 About**：按 `references/about-and-topics.md` 写双语描述与标签；README 顶部的一句话标语与它保持一致。
-5. **填充成稿**：逐块替换 `{{占位符}}`，按 `references/readme-blueprint.md` 决定每节详略，按 `assets/illustration-rules.md` 配 2–4 张图；成品里不留块标记和写法注释。
+5. **填充成稿**：逐块替换 `{{占位符}}`，按 `references/readme-blueprint.md` 决定每节详略，按 `assets/illustration-rules.md` 配 2–6 张图（常规 3–4 张）；成品里不留块标记和写法注释。
 6. **自检交付**：跑 `python scripts/check_readme.py` 拦残留占位符、About 格式与 topics 违规；对照 `references/personal-style.md` 过口吻与视觉清单；需要作者补真实数字、链接、截图的位置明确标注，不编造。
 
 ## 风格基线（必须遵守）
@@ -28,7 +28,7 @@ description: 为要开源到 GitHub 的项目撰写 README 与 About 栏（仓�
 - **特性用表格**：可扫描的两列表（特性 | 说明），不用长段 bullet 堆砌。
 - **去 AI 味**：删掉空话黑话，每句承载信息；具体优于抽象；不编造指标与名称。
 - **诚实标注边界**：哪些已核对、哪些端到端未验证、哪些场景不适用，写清楚。
-- **视觉元素齐全**：头部插画、信任徽章、分类标签、多语言切换、状态图标、目录导航与折叠块按规范落位；结构类信息优先画成 SVG，全篇 2–4 张图。
+- **视觉元素齐全**：头部插画、信任徽章、分类标签、多语言切换、状态图标、目录导航与折叠块按规范落位；结构类信息优先画成 SVG，全篇 2–6 张图，常规 3–4 张。
 
 ## 资源索引
 

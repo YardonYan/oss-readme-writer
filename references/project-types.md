@@ -59,7 +59,8 @@
 4. Quick Start：一条可复制命令 + 预期输出；库给 import + 调用片段。
 5. 常用用法：分场景给命令与样例，参数表化。
 6. 配置 / 环境变量：必填与可选项分开。
-7. 项目结构、脚本与测试；边界。
+7. 排错：症状 → 原因 → 处置三列，报错原文照抄可被搜索到；再给一个折叠的排查顺序。
+8. 项目结构、脚本与测试；边界。
 
 **About 侧重**：工具做什么动作、面向什么平台/运行时、有无第三方依赖。
 
@@ -67,8 +68,9 @@
 
 - Quick Start 只写"运行本工具"，不给可复制命令和输出。
 - 参数堆成长段落，不做表；示例和真实接口名对不上。
+- 排错写成"请检查配置""确认网络正常"这种空话，读者搜不到自己的报错原文。
 
-**用哪些块**：`cli-pain` `cli-install` `cli-quickstart` `cli-usage` `cli-config`（`python scripts/assemble_readme.py --type cli`）。
+**用哪些块**：`cli-pain` `cli-install` `cli-quickstart` `cli-usage` `cli-config` `cli-troubleshoot`（`python scripts/assemble_readme.py --type cli`）。还没有真实问题的仓库把排错块整块删掉，不编。
 
 **参照标杆**：见 `external-cases.md` 第二组「CLI / 命令行工具」。
 

@@ -11,6 +11,10 @@
 | 附加块 | 4 | 仓库满足条件才加 | `addon-ci` `addon-faq` `addon-changelog` `addon-contributing` |
 | 条件块 | 1 | 达标才装，不达标整块省略 | `star-record` |
 
+共 33 个块：6 公共 + 22 类型（skill 5 / cli 6 / app 6 / docs 5）+ 4 附加 + 1 条件。
+
+CLI 类型单独拆了 `cli-troubleshoot` 排错块：报错原文、原因、处置三列表，加一个折叠的排查顺序。仓库还没有真实遇到过的问题时，整块删掉，不编造问题凑数。
+
 块清单、装配顺序、适用条件都在 `blocks/manifest.json`，改装配行为只改这个文件。
 
 ## 二、装配顺序
