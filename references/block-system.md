@@ -98,6 +98,14 @@ python scripts/assemble_readme.py --type app --star-record --out README.skeleton
 - 新增块：先在 manifest 登记 `files` 与归属（head / tail / 类型 / 附加 / 条件），再写文件；脚本会校验清单里的块都能找到文件。
 - 删块：从 manifest 移除引用，文件可留着备查。
 
+改完块库或装配脚本，跑一遍块库自检，别等功能跑到才发现：
+
+```bash
+python scripts/check_readme.py --blocks blocks
+```
+
+它会拦下六类破损：登记了但文件缺失、文件存在但未登记、中英段缺失或顺序颠倒、占位符括号不成对、块头 id 与登记不一致、`optional` 里的块不在本类型 `blocks` 里。
+
 ## 六、和其他规范的关系
 
 | 文件 | 管什么 |

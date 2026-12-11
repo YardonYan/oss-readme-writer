@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
-"""README / About / topics 交付前自检脚本。
+"""交付前自检：README 完整性、About 格式、topics 规范、块库一致性。
 
-零第三方依赖，Python 3.10+。在把仓库发布到 GitHub 前跑一遍，拦住残留占位符、
-不合规的 About 分隔写法和非 kebab-case 的 topics。
+零第三方依赖，Python 3.10+。发布前跑一遍，拦住那些「看起来写完了、其实点开就坏」的问题。
 
 用法：
-    python check_readme.py --readme ../README.md
+    python check_readme.py --readme ../README.md --peer ../README.en.md
     python check_readme.py --about "中文描述 | English restatement"
     python check_readme.py --topics agent-skill,markdown,readme
+    python check_readme.py --blocks ../blocks
+
+README 检查项：残留占位符、块边界标记、图片引用是否存在、回到顶部锚点是否成对、
+代码围栏是否闭合、目录锚点与实际标题是否对得上。
+--peer 额外比对中英两版的结构是否平行（标题层级序列、图数、表数）。
 
 退出码：全部通过为 0，存在问题为 1。
 """
 
 import argparse
+import json
 import pathlib
 import re
 import sys
@@ -28,22 +33,169 @@ LITERAL_MARKERS = [
     ("TODO", "未完成标记 TODO"),
     ("OWNER/REPO", "仓库名占位符 OWNER/REPO"),
     ("{{", "未替换的块占位符 {{ }}"),
+    ("<!-- [block]", "残留的块边界标记"),
     ("...", "裸英文省略号占位"),
 ]
 
 BANNED_TOPIC_WORDS = {"awesome", "best", "tool", "software", "learning", "popular"}
 
+FENCE = "```"
+LINK_TOC = re.compile(r"^\s*[-*]\s+\[(.+?)\]\(#([^)]+)\)")
+LINK_IMG_MD = re.compile(r"!\[[^\]]*\]\(([^)\s]+)")
+LINK_ATTR = re.compile(r'(?:src|href)="([^"]+)"')
+BLOCK_HEADER = re.compile(r"<!--\s*block:\s*([^|\s]+)")
+LN = chr(10)
+
+
+def read_text(path: str) -> str:
+    return pathlib.Path(path).read_text(encoding="utf-8")
+
+
+def github_anchor(title: str, seen: dict) -> str:
+    """按 GitHub 规则推算标题锚点，重复标题追加 -1、-2。"""
+    chars = []
+    for ch in title.lower():
+        if ch.isalnum() or ch in "-_":
+            chars.append(ch)
+        elif ch == " ":
+            chars.append("-")
+    base = "".join(chars).strip("-")
+    if base in seen:
+        seen[base] += 1
+        return base + "-" + str(seen[base])
+    seen[base] = 0
+    return base
+
+
+def is_external(ref: str) -> bool:
+    lowered = ref.lower()
+    if lowered.startswith(("http://", "https://", "#", "mailto:", "data:")):
+        return True
+    return "://" in lowered
+
+
+def strip_anchor_ref(ref: str) -> str:
+    return ref.split("#", 1)[0].split("?", 1)[0]
+
+
+def check_links(text: str, base_dir: pathlib.Path) -> list[str]:
+    """本地相对引用必须真实存在。"""
+    issues: list[str] = []
+    refs = LINK_IMG_MD.findall(text) + LINK_ATTR.findall(text)
+    for ref in refs:
+        if is_external(ref) or not ref.strip():
+            continue
+        target = strip_anchor_ref(ref.strip())
+        if not target:
+            continue
+        if not (base_dir / target).exists():
+            issues.append("引用不存在: " + ref)
+    return issues
+
+
+def check_anchor(text: str) -> list[str]:
+    """用了 #readme-top 就必须有手写空锚点。"""
+    issues: list[str] = []
+    if "(#readme-top)" in text and 'id="readme-top"' not in text:
+        issues.append("页脚用了 #readme-top，但头部缺少 <a id=\"readme-top\"></a>")
+    return issues
+
+
+def check_fences(text: str) -> list[str]:
+    count = sum(1 for line in text.split(LN) if line.strip().startswith(FENCE))
+    if count % 2:
+        return ["代码围栏未闭合（" + FENCE + " 出现 " + str(count) + " 次，应为偶数）"]
+    return []
+
+
+def headings_and_anchors(text: str) -> tuple:
+    """返回（标题锚点集合，二级标题列表，目录标题名）。"""
+    seen: dict = {}
+    anchors = []
+    level2 = []
+    toc_title = None
+    for line in text.split(LN):
+        if not line.startswith("## ") and not line.startswith("### "):
+            continue
+        title = line.lstrip("#").strip()
+        level = 2 if line.startswith("## ") else 3
+        anchors.append(github_anchor(title, seen))
+        if level == 2:
+            if toc_title is None and ("目录" in title or "contents" in title.lower()):
+                toc_title = title
+            level2.append(title)
+    return set(anchors), level2, toc_title
+
+
+def check_toc(text: str) -> list[str]:
+    """目录里的锚点要能对上真实标题。"""
+    issues: list[str] = []
+    anchors, _, toc_title = headings_and_anchors(text)
+    entries = []
+    for line in text.split(LN):
+        match = LINK_TOC.match(line)
+        if match:
+            entries.append((match.group(1).strip(), match.group(2).strip()))
+    if not entries:
+        return issues
+    for title, target in entries:
+        if target not in anchors:
+            issues.append("目录锚点对不上标题: [" + title + "](#" + target + ")")
+    listed = {title for title, _ in entries}
+    for title in headings_and_anchors(text)[1]:
+        if title == toc_title:
+            continue
+        if title not in listed:
+            issues.append("二级标题没进目录: " + title)
+    return issues
+
 
 def check_readme(path: str) -> list[str]:
-    """扫描 README，返回残留占位符问题清单。"""
     issues: list[str] = []
-    text = pathlib.Path(path).read_text(encoding="utf-8")
+    text = read_text(path)
     for pattern, label in REGEX_PATTERNS:
         for match in re.finditer(pattern, text):
-            issues.append(f"{label}: {match.group(0)}")
+            issues.append(label + ": " + match.group(0))
     for marker, label in LITERAL_MARKERS:
         if marker in text:
-            issues.append(f"{label}: {marker}")
+            issues.append(label + ": " + marker)
+    base_dir = pathlib.Path(path).resolve().parent
+    issues += check_links(text, base_dir)
+    issues += check_anchor(text)
+    issues += check_fences(text)
+    issues += check_toc(text)
+    return issues
+
+
+def structure_of(path: str) -> dict:
+    text = read_text(path)
+    levels = []
+    for line in text.split(LN):
+        if line.startswith("## "):
+            levels.append("##")
+        elif line.startswith("### "):
+            levels.append("###")
+    return {
+        "levels": levels,
+        "images": len(LINK_IMG_MD.findall(text)) + len(re.findall(r"<img ", text)),
+        "tables": sum(1 for line in text.split(LN) if line.startswith("| ---")),
+    }
+
+
+def check_peer(first: str, second: str) -> list[str]:
+    """中英两版结构应当平行：标题层级序列、图数、表数一致。"""
+    issues: list[str] = []
+    left = structure_of(first)
+    right = structure_of(second)
+    if left["levels"] != right["levels"]:
+        issues.append(
+            "两版标题层级不一致（" + pathlib.Path(first).name + " " + str(len(left["levels"]))
+            + " 个 / " + pathlib.Path(second).name + " " + str(len(right["levels"])) + " 个）"
+        )
+    if left["images"] != right["images"]:
+        issues.append("两版图数不一致：" + str(left["images"]) + " vs " + str(right["images"]))
+    if left["tables"] != right["tables"]:
+        issues.append("两版表数不一致：" + str(left["tables"]) + " vs " + str(right["tables"]))
     return issues
 
 
@@ -59,7 +211,7 @@ def check_about(text: str) -> list[str]:
     if not en:
         issues.append("英文段为空")
     if len(text) > 350:
-        issues.append(f"About 过长（{len(text)} 字符，建议不超过 350）")
+        issues.append("About 过长（" + str(len(text)) + " 字符，建议不超过 350）")
     return issues
 
 
@@ -68,56 +220,116 @@ def check_topics(csv: str) -> list[str]:
     issues: list[str] = []
     for topic in (t.strip() for t in csv.split(",") if t.strip()):
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", topic):
-            issues.append(f"非 kebab-case: {topic}")
+            issues.append("非 kebab-case: " + topic)
         if topic in BANNED_TOPIC_WORDS:
-            issues.append(f"禁用泛词: {topic}")
+            issues.append("禁用泛词: " + topic)
     return issues
 
 
+def check_blocks(blocks_dir: str) -> list[str]:
+    """块库一致性：登记与文件双向对齐、双语段齐全、占位符成对、块头 id 对得上。"""
+    issues: list[str] = []
+    root = pathlib.Path(blocks_dir)
+    manifest_path = root / "manifest.json"
+    if not manifest_path.is_file():
+        return ["找不到 " + str(manifest_path)]
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        return ["manifest.json 不是合法 JSON：" + str(exc)]
+
+    files = manifest.get("files", {})
+    registered = set(files.values())
+    actual = {p.relative_to(root).as_posix() for p in root.rglob("*.md")}
+
+    for rel in sorted(registered - actual):
+        issues.append("登记了但文件缺失: " + rel)
+    for rel in sorted(actual - registered):
+        issues.append("文件存在但未登记: " + rel)
+
+    for block_id, rel in sorted(files.items(), key=lambda item: item[1]):
+        target = root / rel
+        if not target.is_file():
+            continue
+        text = target.read_text(encoding="utf-8")
+        zh_open = "<!-- lang:zh -->" in text and "<!-- /lang:zh -->" in text
+        en_open = "<!-- lang:en -->" in text and "<!-- /lang:en -->" in text
+        if not zh_open:
+            issues.append(rel + " 缺少中文段 <!-- lang:zh -->")
+        if not en_open:
+            issues.append(rel + " 缺少英文段 <!-- lang:en -->")
+        if zh_open and en_open and text.index("<!-- lang:zh -->") > text.index("<!-- lang:en -->"):
+            issues.append(rel + " 中文段应排在英文段之前")
+        if text.count("{{") != text.count("}}"):
+            issues.append(rel + " 占位符括号不成对（{{ " + str(text.count("{{")) + " 个 / }} " + str(text.count("}}")) + " 个）")
+        match = BLOCK_HEADER.search(text)
+        if not match:
+            issues.append(rel + " 缺少块头注释 <!-- block: id ... -->")
+        elif match.group(1) != block_id:
+            issues.append(rel + " 块头 id 与登记不一致：" + match.group(1) + " ≠ " + block_id)
+
+    for slot in ("head", "tail"):
+        for block_id in manifest.get(slot, []):
+            if block_id not in files:
+                issues.append(slot + " 里的块未登记文件: " + block_id)
+
+    for type_key, cfg in manifest.get("types", {}).items():
+        ids = cfg.get("blocks", [])
+        for block_id in ids:
+            if block_id not in files:
+                issues.append(type_key + " 类型块未登记文件: " + block_id)
+        for block_id in cfg.get("optional", []):
+            if block_id not in ids:
+                issues.append(type_key + " 的 optional 不在 blocks 里: " + block_id)
+
+    for block_id in manifest.get("conditional", {}):
+        if block_id not in files:
+            issues.append("条件块未登记文件: " + block_id)
+
+    return issues
+
+
+def report(title: str, issues: list[str], ok_message: str) -> int:
+    if issues:
+        print("[FAIL] " + title + "（" + str(len(issues)) + " 项）：")
+        for item in issues:
+            print("  -", item)
+        return len(issues)
+    print("[PASS] " + ok_message)
+    return 0
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="README / About / topics 交付前自检")
+    parser = argparse.ArgumentParser(description="README / About / topics / 块库交付前自检")
     parser.add_argument("--readme", help="README 文件路径")
+    parser.add_argument("--peer", help="另一语言版本的 README，用来比对结构是否平行")
     parser.add_argument("--about", help="About 描述文本")
     parser.add_argument("--topics", help="逗号分隔的 topics 列表")
+    parser.add_argument("--blocks", help="块库目录（含 manifest.json）")
     args = parser.parse_args()
 
     failures = 0
 
     if args.readme:
-        issues = check_readme(args.readme)
-        if issues:
-            failures += len(issues)
-            print("[FAIL] README 存在残留占位符：")
-            for item in issues:
-                print("  -", item)
+        failures += report("README 检查不通过", check_readme(args.readme), "README 结构检查通过")
+    if args.peer:
+        if not args.readme:
+            print("[FAIL] --peer 需要和 --readme 一起用")
+            failures += 1
         else:
-            print("[PASS] README 无残留占位符")
-
+            failures += report("两版结构不平行", check_peer(args.readme, args.peer), "中英两版结构平行")
     if args.about:
-        issues = check_about(args.about)
-        if issues:
-            failures += len(issues)
-            print("[FAIL] About 不通过：")
-            for item in issues:
-                print("  -", item)
-        else:
-            print("[PASS] About 格式通过")
-
+        failures += report("About 不通过", check_about(args.about), "About 格式通过")
     if args.topics:
-        issues = check_topics(args.topics)
-        if issues:
-            failures += len(issues)
-            print("[FAIL] topics 不通过：")
-            for item in issues:
-                print("  -", item)
-        else:
-            print("[PASS] topics 格式通过")
+        failures += report("topics 不通过", check_topics(args.topics), "topics 格式通过")
+    if args.blocks:
+        failures += report("块库检查不通过", check_blocks(args.blocks), "块库一致")
 
     if failures:
-        print(f"\nRESULT: FAIL ({failures})")
+        print(LN + "RESULT: FAIL (" + str(failures) + ")")
         sys.exit(1)
 
-    print("\nRESULT: PASS")
+    print(LN + "RESULT: PASS")
     sys.exit(0)
 
 

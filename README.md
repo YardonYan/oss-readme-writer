@@ -9,7 +9,7 @@
 > 为要开源到 GitHub 的项目写 README、About 描述和 topics 标签，让不同仓库的门面读起来是同一个作者的手笔。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-c96442.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.2.1-c96442.svg)]()
+[![Version](https://img.shields.io/badge/Version-1.3.0-c96442.svg)]()
 ![Markdown](https://img.shields.io/badge/format-markdown-6b6964.svg)
 [![Zero runtime deps](https://img.shields.io/badge/deps-zero-6b6964.svg)]()
 
@@ -127,7 +127,7 @@ Star 趋势图不是想挂就挂，满足任一条件才装：star >= 100；仓�
 | 分型分流 | 四类项目各自的章节侧重、用哪些块、典型误区与参照标杆 |
 | 插画规范 | 2–6 张图的上限逻辑、排序规则、SVG 手写规范、截图纪律、禁止清单 |
 | 范例片段 | 四类项目的 About 成品样例与最小输入输出对照 |
-| 自检脚本 | 零依赖 Python 脚本，拦残留占位符、About 格式与 topics 违规 |
+| 自检脚本 | 零依赖 Python 脚本，拦断图、失效锚点、目录错位、中英不平行、块库不一致、About 与 topics 违规 |
 
 **章节按三层排，不按作者想到的顺序排**
 
@@ -217,13 +217,22 @@ oss-readme-writer/
 
 ## 交付前自检
 
-发版前跑一遍脚本，拦住残留占位符、不合规的 About 和非标准 topics：
+发版前跑一遍，把「写完了但点开就坏」的问题一次拦完：
 
 ```bash
-python scripts/check_readme.py --readme README.md
+python scripts/check_readme.py --readme README.md --peer README.en.md
 python scripts/check_readme.py --about "中文描述 | English restatement"
 python scripts/check_readme.py --topics agent-skill,markdown,readme
+python scripts/check_readme.py --blocks blocks
 ```
+
+| 检查 | 拦什么 |
+| --- | --- |
+| `--readme` | 残留占位符与块标记、图片断链、回到顶部锚点缺失、代码围栏未闭合、目录锚点对不上或漏节 |
+| `--peer` | 中英两版的标题层级、图数、表数不平行 |
+| `--about` | 缺双语分隔、某段为空、超过 350 字符 |
+| `--topics` | 非 kebab-case、禁用泛词 |
+| `--blocks` | 块登记与文件不一致、双语段缺失或颠倒、占位符括号不成对、块头 id 对不上、可关块越界 |
 
 全部通过输出 `RESULT: PASS`；有问题逐项列出，退出码为 1。骨架里没替换完的块占位符也会被拦下来。
 

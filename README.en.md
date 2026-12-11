@@ -9,7 +9,7 @@
 > A Markdown skill for AI agents that writes READMEs, About descriptions and topics for open-source repositories, so every repo reads like it came from the same author.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-c96442.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.2.1-c96442.svg)]()
+[![Version](https://img.shields.io/badge/Version-1.3.0-c96442.svg)]()
 ![Markdown](https://img.shields.io/badge/format-markdown-6b6964.svg)
 [![Zero runtime deps](https://img.shields.io/badge/deps-zero-6b6964.svg)]()
 
@@ -127,7 +127,7 @@ The block inventory and assembly order live in `blocks/manifest.json`; the rules
 | Type breakdown | Section emphasis, which blocks to use, common mistakes and benchmarks for four project kinds |
 | Illustration rules | The 2–6 figure cap and its logic, figure ordering, hand-written SVG spec, screenshot discipline, banned patterns |
 | Example snippets | Ready About samples and minimal input-output pairs per type |
-| Check script | Zero-dependency Python script that flags placeholders, About issues and invalid topics |
+| Check script | Zero-dependency Python script that flags broken links, dead anchors, misaligned TOC, unequal zh/en structure, block registry drift, About and topics issues |
 
 **Sections are layered, not ordered by what the author remembered to write**
 
@@ -217,13 +217,22 @@ oss-readme-writer/
 
 ## Pre-release check
 
-Run the script before publishing to catch leftover placeholders, non-conforming About and invalid topics:
+Run these before publishing to catch the "looks finished, breaks when opened" class of issues in one pass:
 
 ```bash
-python scripts/check_readme.py --readme README.md
+python scripts/check_readme.py --readme README.md --peer README.en.md
 python scripts/check_readme.py --about "中文描述 | English restatement"
 python scripts/check_readme.py --topics agent-skill,markdown,readme
+python scripts/check_readme.py --blocks blocks
 ```
+
+| Check | What it catches |
+| --- | --- |
+| `--readme` | Leftover placeholders and block markers, broken image links, missing back-to-top anchor, unclosed code fences, TOC anchors that miss or skip a section |
+| `--peer` | Chinese and English versions drifting apart in heading levels, image count or table count |
+| `--about` | Missing bilingual separator, an empty half, more than 350 characters |
+| `--topics` | Non kebab-case names, banned generic words |
+| `--blocks` | Registry and files out of sync, missing or reordered language sections, unbalanced placeholders, block header id mismatch, optional block not in its type |
 
 It prints `RESULT: PASS` when clean, and lists every issue with exit code 1 otherwise. Unreplaced block placeholders left in a skeleton are flagged too.
 
