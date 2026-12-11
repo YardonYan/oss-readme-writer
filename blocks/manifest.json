@@ -1,0 +1,117 @@
+{
+  "version": "1.1.0",
+  "note": "块清单：装配顺序 = head → head 附加块 → 类型块 → body 附加块 → 条件块 → tail 附加块 → tail。脚本 scripts/assemble_readme.py 按本文件拼装。",
+  "head": ["header", "toc", "what"],
+  "tail": ["acknowledgements", "license", "footer"],
+  "conditional": {
+    "star-record": {
+      "before": "acknowledgements",
+      "flag": "--star-record",
+      "condition": "star >= 100；或仓库公开满 3 个月且仍在增长；合集 / 索引类可放宽到 50",
+      "skip_reason": "star 为 0 或曲线没有起伏时整块省略，不挂空图"
+    }
+  },
+  "types": {
+    "skill": {
+      "label": "Agent 技能包",
+      "label_en": "Agent skill package",
+      "blocks": [
+        "skill-positioning",
+        "skill-catalog",
+        "skill-install",
+        "skill-compat",
+        "skill-triggers"
+      ]
+    },
+    "cli": {
+      "label": "CLI / 命令行工具",
+      "label_en": "CLI tool",
+      "blocks": [
+        "cli-pain",
+        "cli-install",
+        "cli-quickstart",
+        "cli-usage",
+        "cli-config"
+      ]
+    },
+    "app": {
+      "label": "应用 / 管理系统 / 全栈项目",
+      "label_en": "Application / admin system",
+      "blocks": [
+        "app-value",
+        "app-stack",
+        "app-env",
+        "app-start",
+        "app-demo",
+        "app-deploy"
+      ]
+    },
+    "docs": {
+      "label": "文档 / 模板 / 合集",
+      "label_en": "Documentation / collection",
+      "blocks": [
+        "docs-usage",
+        "docs-index",
+        "docs-cards",
+        "docs-example",
+        "docs-contribute"
+      ]
+    }
+  },
+  "addons": {
+    "ci": {
+      "slot": "head",
+      "when": "仓库配了 CI 或构建流水线",
+      "skip_for": []
+    },
+    "faq": {
+      "slot": "body",
+      "when": "Issue 或交流里反复出现同一类问题",
+      "skip_for": []
+    },
+    "changelog": {
+      "slot": "body",
+      "when": "已经发过多次版本",
+      "skip_for": []
+    },
+    "contributing": {
+      "slot": "tail",
+      "when": "接受外部贡献",
+      "skip_for": ["docs"]
+    }
+  },
+  "files": {
+    "header": "common/header.md",
+    "toc": "common/toc.md",
+    "what": "common/what.md",
+    "star-record": "common/star-record.md",
+    "acknowledgements": "common/acknowledgements.md",
+    "license": "common/license.md",
+    "footer": "common/footer.md",
+    "skill-positioning": "skill/skill-positioning.md",
+    "skill-catalog": "skill/skill-catalog.md",
+    "skill-install": "skill/skill-install.md",
+    "skill-compat": "skill/skill-compat.md",
+    "skill-triggers": "skill/skill-triggers.md",
+    "cli-pain": "cli/cli-pain.md",
+    "cli-install": "cli/cli-install.md",
+    "cli-quickstart": "cli/cli-quickstart.md",
+    "cli-usage": "cli/cli-usage.md",
+    "cli-config": "cli/cli-config.md",
+    "app-value": "app/app-value.md",
+    "app-stack": "app/app-stack.md",
+    "app-env": "app/app-env.md",
+    "app-start": "app/app-start.md",
+    "app-demo": "app/app-demo.md",
+    "app-deploy": "app/app-deploy.md",
+    "docs-usage": "docs/docs-usage.md",
+    "docs-index": "docs/docs-index.md",
+    "docs-cards": "docs/docs-cards.md",
+    "docs-example": "docs/docs-example.md",
+    "docs-contribute": "docs/docs-contribute.md",
+    "addon-ci": "addons/addon-ci.md",
+    "addon-faq": "addons/addon-faq.md",
+    "addon-changelog": "addons/addon-changelog.md",
+    "addon-contributing": "addons/addon-contributing.md"
+  }
+}
