@@ -27,6 +27,7 @@ REGEX_PATTERNS = [
 LITERAL_MARKERS = [
     ("TODO", "未完成标记 TODO"),
     ("OWNER/REPO", "仓库名占位符 OWNER/REPO"),
+    ("{{", "未替换的块占位符 {{ }}"),
     ("...", "裸英文省略号占位"),
 ]
 
