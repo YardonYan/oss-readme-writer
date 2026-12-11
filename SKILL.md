@@ -18,7 +18,7 @@ description: 为要开源到 GitHub 的项目撰写 README 与 About 栏（仓�
 3. **选块装配**：跑 `python scripts/assemble_readme.py --type <类型> --lang zh|en` 拼出骨架；仓库满足条件时加 `--addons ci,faq,changelog,contributing`，Star 记录达标才加 `--star-record`，可关块（如 CLI 排错）确实不需要时加 `--skip <块 id>`。规则见 `references/block-system.md`。
 4. **先定 About**：按 `references/about-and-topics.md` 写双语描述与标签；README 顶部的一句话标语与它保持一致。
 5. **填充成稿**：逐块替换 `{{占位符}}`，按 `references/readme-blueprint.md` 决定每节详略，按 `assets/illustration-rules.md` 配 2–6 张图（常规 3–4 张）；成品里不留块标记和写法注释。
-6. **自检交付**：跑 `python scripts/check_readme.py --readme README.md --peer README.en.md`，一次查残留占位符与块标记、断图、失效锚点、围栏未闭合、目录错位、中英两版不平行；再跑 `--blocks blocks` 查块库一致性、`--about` 与 `--topics` 查描述和标签。过一遍 `references/personal-style.md` 的口吻与视觉清单；需要作者补真实数字、链接、截图的位置明确标注，不编造。
+6. **自检交付**：在仓库根目录跑 `python scripts/check_readme.py --all .`，一次查残留占位符与块标记、断图、失效锚点、围栏未闭合、目录错位、中英两版不平行、块库不一致；再补 `--about` 与 `--topics` 查描述和标签。过一遍 `references/personal-style.md` 的口吻与视觉清单；需要作者补真实数字、链接、截图的位置明确标注，不编造。
 
 ## 风格基线（必须遵守）
 

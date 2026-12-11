@@ -220,6 +220,7 @@ oss-readme-writer/
 发版前跑一遍，把「写完了但点开就坏」的问题一次拦完：
 
 ```bash
+python scripts/check_readme.py --all .            # 一条命令跑完 README、双版平行、块库
 python scripts/check_readme.py --readme README.md --peer README.en.md
 python scripts/check_readme.py --about "中文描述 | English restatement"
 python scripts/check_readme.py --topics agent-skill,markdown,readme

@@ -220,6 +220,7 @@ oss-readme-writer/
 Run these before publishing to catch the "looks finished, breaks when opened" class of issues in one pass:
 
 ```bash
+python scripts/check_readme.py --all .            # one command: README, zh/en parity, block library
 python scripts/check_readme.py --readme README.md --peer README.en.md
 python scripts/check_readme.py --about "中文描述 | English restatement"
 python scripts/check_readme.py --topics agent-skill,markdown,readme

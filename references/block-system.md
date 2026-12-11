@@ -101,8 +101,10 @@ python scripts/assemble_readme.py --type app --star-record --out README.skeleton
 改完块库或装配脚本，跑一遍块库自检，别等功能跑到才发现：
 
 ```bash
-python scripts/check_readme.py --blocks blocks
+python scripts/check_readme.py --all .
 ```
+
+`--all .` 会把 README、中英平行、块库三件事一次查完；只想查块库就单用 `--blocks blocks`。
 
 它会拦下六类破损：登记了但文件缺失、文件存在但未登记、中英段缺失或顺序颠倒、占位符括号不成对、块头 id 与登记不一致、`optional` 里的块不在本类型 `blocks` 里。
 

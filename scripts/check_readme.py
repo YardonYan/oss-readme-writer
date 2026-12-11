@@ -4,6 +4,7 @@
 零第三方依赖，Python 3.10+。发布前跑一遍，拦住那些「看起来写完了、其实点开就坏」的问题。
 
 用法：
+    python check_readme.py --all ..                    # 一条命令跑完：README、双版平行、块库
     python check_readme.py --readme ../README.md --peer ../README.en.md
     python check_readme.py --about "中文描述 | English restatement"
     python check_readme.py --topics agent-skill,markdown,readme
@@ -306,11 +307,29 @@ def main() -> None:
     parser.add_argument("--about", help="About 描述文本")
     parser.add_argument("--topics", help="逗号分隔的 topics 列表")
     parser.add_argument("--blocks", help="块库目录（含 manifest.json）")
+    parser.add_argument("--all", dest="all_root", help="仓库根目录：自动找 README、英文版、blocks/ 一次查完")
     args = parser.parse_args()
 
     failures = 0
 
-    if args.readme:
+    if args.all_root:
+        root = pathlib.Path(args.all_root)
+        readme = root / "README.md"
+        peer = root / "README.en.md"
+        blocks_dir = root / "blocks"
+        if readme.is_file():
+            failures += report("README 检查不通过", check_readme(str(readme)), "README 结构检查通过")
+            if peer.is_file():
+                failures += report("两版结构不平行", check_peer(str(readme), str(peer)), "中英两版结构平行")
+            else:
+                print("[SKIP] 没找到 " + str(peer) + "，跳过双版比对")
+        else:
+            print("[SKIP] 没找到 " + str(readme))
+        if (blocks_dir / "manifest.json").is_file():
+            failures += report("块库检查不通过", check_blocks(str(blocks_dir)), "块库一致")
+        else:
+            print("[SKIP] 没找到 " + str(blocks_dir / "manifest.json") + "，跳过块库检查")
+    elif args.readme:
         failures += report("README 检查不通过", check_readme(args.readme), "README 结构检查通过")
     if args.peer:
         if not args.readme:
