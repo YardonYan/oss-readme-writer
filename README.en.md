@@ -9,7 +9,7 @@
 > A Markdown skill for AI agents that writes READMEs, About descriptions and topics for open-source repositories, so every repo reads like it came from the same author.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-c96442.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.4.0-c96442.svg)]()
+[![Version](https://img.shields.io/badge/Version-1.5.0-c96442.svg)]()
 ![Markdown](https://img.shields.io/badge/format-markdown-6b6964.svg)
 [![Zero runtime deps](https://img.shields.io/badge/deps-zero-6b6964.svg)]()
 
@@ -39,7 +39,7 @@ Common pain points when writing repo-facing docs:
 - **Disconnected presentation**: the README, About line and topics do not line up.
 - **One template for everything**: skills, CLIs, admin systems and collections are read for different reasons.
 
-oss-readme-writer is a set of Markdown rules plus a block library that an AI agent applies when drafting open-source presentation copy: classify the project, assemble a skeleton from blocks, fix the About, fill it in, then run the self-check. It ships no runnable program—rules, 33 composable blocks, examples and two zero-dependency scripts.
+oss-readme-writer is a set of Markdown rules plus a block library that an AI agent applies when drafting open-source presentation copy: classify the project, assemble a skeleton from blocks, fix the About, fill it in, then run the self-check. It ships no runnable program—rules, 43 composable blocks, examples and two zero-dependency scripts.
 
 **Workflow**
 
@@ -83,7 +83,7 @@ One template for every project writes the wrong thing. So the README is split in
 <img src="./assets/pipeline.svg" alt="Block assembly flow: gather material, classify, pick blocks, fill in, check and deliver" width="100%" />
 </p>
 
-**How three kinds of blocks become one README**
+**How four kinds of blocks become one README**
 
 <p align="center">
 <img src="./assets/block-stack.svg" alt="Block library assembly: common, type and add-on blocks combined into one README" width="100%" />
@@ -93,7 +93,7 @@ One template for every project writes the wrong thing. So the README is split in
 | --- | --- | --- | --- |
 | Common | 6 | Head and tail skeleton every repo needs | `header` `toc` `what` `acknowledgements` `license` `footer` |
 | Type | 5–6 each | Body skeleton for each of the four project kinds, 22 in total; the CLI troubleshooting block can be skipped | `skill-install` `cli-quickstart` `cli-troubleshoot` `app-start` `docs-index` |
-| Add-on | 4 | Mounted only when the repo qualifies | `addon-ci` `addon-faq` `addon-changelog` `addon-contributing` |
+| Add-on | 14 | Mounted only when the repo qualifies; slots are head / early / body / tail | `why` `live-demo` `benchmark` `security` `ecosystem` `community` `roadmap` `anti-features` `sponsors` `citation` `ci` `faq` `changelog` `contributing` |
 | Conditional | 1 | Mounted only above a threshold | `star-record` |
 
 **One command builds the skeleton**
@@ -101,7 +101,7 @@ One template for every project writes the wrong thing. So the README is split in
 ```bash
 python scripts/assemble_readme.py --list
 python scripts/assemble_readme.py --type skill
-python scripts/assemble_readme.py --type cli --lang en --addons ci,faq
+python scripts/assemble_readme.py --type cli --lang en --addons ci,benchmark,community
 python scripts/assemble_readme.py --type app --star-record --out README.skeleton.md
 python scripts/assemble_readme.py --type cli --skip cli-troubleshoot
 ```
@@ -118,7 +118,8 @@ The block inventory and assembly order live in `blocks/manifest.json`; the rules
 
 | Capability | What it gives you |
 | --- | --- |
-| Block library | 33 composable blocks: 6 common, 22 type, 4 add-on, 1 conditional; both languages live in the same file so they stay parallel |
+| Block library | 43 composable blocks: 6 common, 22 type, 14 add-on, 1 conditional; both languages live in the same file so they stay parallel |
+| Add-on criteria | The 14 add-ons were chosen by how often they appear across 30 high-star repos; the frequency table and the rejected ones are in the case notes |
 | Assembly script | Builds a skeleton by type, language and add-ons, generates the table of contents, skippable blocks dropped with --skip, zero dependencies |
 | README blueprint | A 14-section order, with what to write and what to trade off; includes the Star history thresholds |
 | About formula | Chinese positioning + quantified selling points + boundary, English restated; good/bad examples |
@@ -203,7 +204,9 @@ oss-readme-writer/
 │   ├── cli/                        # CLI blocks (6, troubleshooting included)
 │   ├── app/                        # Application blocks (6)
 │   ├── docs/                       # Documentation and collection blocks (5)
-│   └── addons/                     # Conditional add-ons: ci / faq / changelog / contributing
+│   └── addons/                     # Conditional add-ons (14): why / live-demo / benchmark /
+│                                   #   security / ecosystem / community / roadmap / anti-features /
+│                                   #   sponsors / citation / ci / faq / changelog / contributing
 ├── assets/
 │   ├── hero.svg                    # Cover banner
 │   ├── type-map.svg                # Project type breakdown diagram

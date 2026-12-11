@@ -16,6 +16,14 @@
 | 13 许可证 | `common/license.md` |
 | 14 页脚 | `common/footer.md` |
 
+14 节是骨架，不是全部。附加块插在其中，按触发条件取用，不顺次编号：
+
+- **`what` 之后**：`why`（选型取舍）、`live-demo`（在线试用 / 录屏）——读者在这一屏决定要不要继续读。
+- **正文中**：`benchmark`（性能与复现）、`security`（披露与数据）、`ecosystem`（集成与生态）、`community`（支持渠道）、`roadmap`（路线图与 issue 政策）、`anti-features`（明确不做）、`faq`、`changelog`。
+- **页尾**：`sponsors`（赞助与商业版差异）、`citation`（引用）、`contributing`（贡献）。
+
+插了附加块就把对应小标题写进目录，别让目录缺节；自检会拦。
+
 ## 1. 居中头部
 
 **写什么**：hero 横幅插画 → 项目名/加粗标语 → 信任徽章行 → 分类标签徽章 → 多语言切换。

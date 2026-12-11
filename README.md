@@ -9,7 +9,7 @@
 > 为要开源到 GitHub 的项目写 README、About 描述和 topics 标签，让不同仓库的门面读起来是同一个作者的手笔。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-c96442.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.4.0-c96442.svg)]()
+[![Version](https://img.shields.io/badge/Version-1.5.0-c96442.svg)]()
 ![Markdown](https://img.shields.io/badge/format-markdown-6b6964.svg)
 [![Zero runtime deps](https://img.shields.io/badge/deps-zero-6b6964.svg)]()
 
@@ -39,7 +39,7 @@
 - **门面割裂**：README 的卖点和 About 简介、topics 标签对不上。
 - **一套模板套所有项目**：技能包、CLI、管理系统、合集仓库，读者想看的东西并不一样。
 
-oss-readme-writer 是一套 Markdown 规范加一个块库，给 AI Agent 写开源门面时套用：先判项目类型，再按类型拼块出骨架，定 About，填充成稿，最后跑自检。它本身不含可运行程序，是规则、33 个可拼装块、范例和两个零依赖脚本。
+oss-readme-writer 是一套 Markdown 规范加一个块库，给 AI Agent 写开源门面时套用：先判项目类型，再按类型拼块出骨架，定 About，填充成稿，最后跑自检。它本身不含可运行程序，是规则、43 个可拼装块、范例和两个零依赖脚本。
 
 **流程**
 
@@ -83,7 +83,7 @@ oss-readme-writer 是一套 Markdown 规范加一个块库，给 AI Agent 写开
 <img src="./assets/pipeline.svg" alt="块化装配流程：盘点素材、判类型、选块、填充内容、自检交付" width="100%" />
 </p>
 
-**三类块怎么拼成一份 README**
+**四类块怎么拼成一份 README**
 
 <p align="center">
 <img src="./assets/block-stack.svg" alt="块库拼装示意：公共块、类型块、附加块组合成一份 README" width="100%" />
@@ -93,7 +93,7 @@ oss-readme-writer 是一套 Markdown 规范加一个块库，给 AI Agent 写开
 | --- | --- | --- | --- |
 | 公共块 | 6 | 每个仓库都要的头尾骨架 | `header` `toc` `what` `acknowledgements` `license` `footer` |
 | 类型块 | 5–6 / 类 | 四类项目各自的正文骨架，共 22 个，CLI 排错块可关 | `skill-install` `cli-quickstart` `cli-troubleshoot` `app-start` `docs-index` |
-| 附加块 | 4 | 仓库满足条件才加 | `addon-ci` `addon-faq` `addon-changelog` `addon-contributing` |
+| 附加块 | 14 | 仓库满足条件才加，槽位分 head / early / body / tail | `why` `live-demo` `benchmark` `security` `ecosystem` `community` `roadmap` `anti-features` `sponsors` `citation` `ci` `faq` `changelog` `contributing` |
 | 条件块 | 1 | 达标才装 | `star-record` |
 
 **一条命令拼骨架**
@@ -101,7 +101,7 @@ oss-readme-writer 是一套 Markdown 规范加一个块库，给 AI Agent 写开
 ```bash
 python scripts/assemble_readme.py --list
 python scripts/assemble_readme.py --type skill
-python scripts/assemble_readme.py --type cli --lang en --addons ci,faq
+python scripts/assemble_readme.py --type cli --lang en --addons ci,benchmark,community
 python scripts/assemble_readme.py --type app --star-record --out README.skeleton.md
 python scripts/assemble_readme.py --type cli --skip cli-troubleshoot
 ```
@@ -118,7 +118,8 @@ Star 趋势图不是想挂就挂，满足任一条件才装：star >= 100；仓�
 
 | 能力 | 说明 |
 | --- | --- |
-| 块库 | 33 个可拼装块：6 公共 + 22 类型 + 4 附加 + 1 条件，中英两版写在同一文件里保持平行 |
+| 块库 | 43 个可拼装块：6 公共 + 22 类型 + 14 附加 + 1 条件，中英两版写在同一文件里保持平行 |
+| 附加块判据 | 14 个附加块按 30 个高星仓库的出现频次取舍，频次表与「哪些没立块」的判断写在参考案例里 |
 | 装配脚本 | 按类型、语言、附加块拼出骨架，自动生成目录，可关块用 --skip 关，零依赖 |
 | README 蓝图 | 14 节组织顺序，每节写什么、怎么取舍；含 Star 记录触发阈值 |
 | About 公式 | 中文定位 + 量化卖点 + 边界，英文同义复述；附正反例 |
@@ -203,7 +204,9 @@ oss-readme-writer/
 │   ├── cli/                        # CLI 类型块（6，含排错）
 │   ├── app/                        # 应用系统类型块（6）
 │   ├── docs/                       # 文档合集类型块（5）
-│   └── addons/                     # 条件附加块：ci / faq / changelog / contributing
+│   └── addons/                     # 条件附加块（14）：why / live-demo / benchmark / security /
+│                                   #   ecosystem / community / roadmap / anti-features /
+│                                   #   sponsors / citation / ci / faq / changelog / contributing
 ├── assets/
 │   ├── hero.svg                    # 封面横幅
 │   ├── type-map.svg                # 项目类型分型图

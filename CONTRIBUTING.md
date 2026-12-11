@@ -13,7 +13,7 @@
 
 ## 二、新增块的三步
 
-1. 在 `blocks/manifest.json` 的 `files` 登记路径，并在 `head` / `tail` / 某个 `types` 的 `blocks` 里挂上；要可关就再加进该类型的 `optional`。
+1. 在 `blocks/manifest.json` 的 `files` 登记路径，并在 `head` / `tail` / 某个 `types` 的 `blocks` 里挂上；附加块则写进 `addons`（带 `slot`：head / early / body / tail）与 `files`；要可关就再加进该类型的 `optional`。
 2. 写块文件，四段结构：块头注释 → `<!-- lang:zh -->` 段 → `<!-- lang:en -->` 段。两种语言的标题层级必须一一对应。
 3. 跑检查：
 

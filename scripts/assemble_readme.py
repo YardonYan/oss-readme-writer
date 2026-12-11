@@ -6,11 +6,11 @@
 用法：
     python assemble_readme.py --list
     python assemble_readme.py --type skill
-    python assemble_readme.py --type cli --lang en --addons ci,faq
+    python assemble_readme.py --type cli --lang en --addons ci,faq,benchmark
     python assemble_readme.py --type cli --skip cli-troubleshoot
     python assemble_readme.py --type app --star-record --out README.skeleton.md
 
-装配顺序：head → head 附加块 → 类型块 → body 附加块 → 条件块 → tail 附加块 → tail。
+装配顺序：head → head 附加块 → early 附加块 → 类型块 → body 附加块 → 条件块 → tail 附加块 → tail。
 目录默认按已拼装块的二级标题自动生成（--no-toc 关闭）。
 块文件里 <!-- lang:zh --> 与 <!-- lang:en --> 之间是两种语言的骨架，
 保证中英两版结构平行。
@@ -157,6 +157,7 @@ def plan_order(manifest: dict, args: argparse.Namespace) -> tuple:
 
     order = []
     order.extend(head)
+    order.extend(addon_ids("early"))
     order.extend(type_blocks)
     order.extend(addon_ids("body"))
     order.extend(conditional_ids)

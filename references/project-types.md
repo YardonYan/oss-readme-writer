@@ -47,6 +47,7 @@
 
 **用哪些块**：`skill-positioning` `skill-catalog` `skill-install` `skill-compat` `skill-triggers`（`python scripts/assemble_readme.py --type skill`）。
 
+**推荐附加块**：`why`（和模型内置能力、同类技能比）、`security`（要读文件或联网）、`community`、`contributing`、`changelog`、`faq`；方法来自论文再加 `citation`。
 **成品示例**：`../examples/skill-readme-example.md`（中英双版）。**参照标杆**：见 `external-cases.md` 第一组「Agent Skill 技能包 / 合集」。
 
 ### 2. CLI / 命令行工具
@@ -72,6 +73,7 @@
 
 **用哪些块**：`cli-pain` `cli-install` `cli-quickstart` `cli-usage` `cli-config` `cli-troubleshoot`（`python scripts/assemble_readme.py --type cli`）。排错块是可关块：还没有真实问题的仓库加 `--skip cli-troubleshoot` 关掉，不编。
 
+**推荐附加块**：`live-demo`（录屏比截图快）、`benchmark`（有性能主张时才写）、`security`（分发安装包要签名）、`faq`、`community`、`changelog`、`sponsors`、`roadmap`。
 **成品示例**：`../examples/cli-readme-example.md`（中英双版）。**参照标杆**：见 `external-cases.md` 第二组「CLI / 命令行工具」。
 
 ### 3. 应用 / 管理系统 / 全栈项目
@@ -97,6 +99,7 @@
 
 **用哪些块**：`app-value` `app-stack` `app-env` `app-start` `app-demo` `app-deploy`（`python scripts/assemble_readme.py --type app`）。
 
+**推荐附加块**：`why`、`live-demo`（在线试用与测试账号）、`security`、`ecosystem`（插件 / 客户端）、`community`、`roadmap`、`anti-features`、`sponsors`。
 **成品示例**：`../examples/app-readme-example.md`（中英双版）。**参照标杆**：见 `external-cases.md` 第三组「应用 / 系统 / 框架库」。
 
 ### 4. 文档 / 模板 / 合集仓库
@@ -119,6 +122,7 @@
 
 **用哪些块**：`docs-usage` `docs-index` `docs-cards` `docs-example` `docs-contribute`（`python scripts/assemble_readme.py --type docs`）。
 
+**推荐附加块**：`community`（投稿与纠错渠道）、`anti-features`（不收录什么）、`ecosystem`（配套工具）、`sponsors`；汇编了可引用数据再加 `citation`。
 **成品示例**：`../examples/docs-readme-example.md`（中英双版）。**参照标杆**：见 `external-cases.md` 第四组「文档 / 模板 / 合集」。
 
 ## 四、同一个问题，四类怎么写

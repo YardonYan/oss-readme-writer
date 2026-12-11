@@ -1,6 +1,6 @@
 {
-  "version": "1.2.1",
-  "note": "块清单：装配顺序 = head → head 附加块 → 类型块 → body 附加块 → 条件块 → tail 附加块 → tail。脚本 scripts/assemble_readme.py 按本文件拼装。",
+  "version": "1.3.0",
+  "note": "块清单：装配顺序 = head → head 附加块 → early 附加块（what 之后）→ 类型块 → body 附加块 → 条件块 → tail 附加块 → tail。脚本 scripts/assemble_readme.py 按本文件拼装。",
   "head": ["header", "toc", "what"],
   "tail": ["acknowledgements", "license", "footer"],
   "conditional": {
@@ -81,6 +81,56 @@
       "slot": "tail",
       "when": "接受外部贡献",
       "skip_for": ["docs"]
+    },
+    "why": {
+      "slot": "early",
+      "when": "同类替代品 ≥ 2 个，读者会在选型阶段流失",
+      "skip_for": []
+    },
+    "live-demo": {
+      "slot": "early",
+      "when": "有可公开访问的在线 demo，或 15 秒内能看完的录屏",
+      "skip_for": []
+    },
+    "benchmark": {
+      "slot": "body",
+      "when": "讲了速度 / 准确率 / 成本优势，且能自己跑出数字",
+      "skip_for": []
+    },
+    "security": {
+      "slot": "body",
+      "when": "处理用户数据、要写权限或联网、分发签名安装包",
+      "skip_for": []
+    },
+    "ecosystem": {
+      "slot": "body",
+      "when": "有插件、客户端、SDK 或社区适配",
+      "skip_for": []
+    },
+    "community": {
+      "slot": "body",
+      "when": "有 Discussions / 群 / 翻译平台，或 issue 有固定处理节奏",
+      "skip_for": []
+    },
+    "roadmap": {
+      "slot": "body",
+      "when": "有公开 milestone，或要写明不接哪类 PR",
+      "skip_for": []
+    },
+    "anti-features": {
+      "slot": "body",
+      "when": "容易被误用，或反复拒绝同一类需求",
+      "skip_for": []
+    },
+    "sponsors": {
+      "slot": "tail",
+      "when": "有赞助渠道、商业版或企业支持",
+      "skip_for": []
+    },
+    "citation": {
+      "slot": "tail",
+      "when": "有论文 / 技术报告 / 可引用基准",
+      "skip_for": []
     }
   },
   "files": {
@@ -116,6 +166,16 @@
     "addon-ci": "addons/addon-ci.md",
     "addon-faq": "addons/addon-faq.md",
     "addon-changelog": "addons/addon-changelog.md",
-    "addon-contributing": "addons/addon-contributing.md"
+    "addon-contributing": "addons/addon-contributing.md",
+    "addon-why": "addons/addon-why.md",
+    "addon-live-demo": "addons/addon-live-demo.md",
+    "addon-benchmark": "addons/addon-benchmark.md",
+    "addon-security": "addons/addon-security.md",
+    "addon-ecosystem": "addons/addon-ecosystem.md",
+    "addon-community": "addons/addon-community.md",
+    "addon-roadmap": "addons/addon-roadmap.md",
+    "addon-anti-features": "addons/addon-anti-features.md",
+    "addon-sponsors": "addons/addon-sponsors.md",
+    "addon-citation": "addons/addon-citation.md"
   }
 }

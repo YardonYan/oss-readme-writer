@@ -15,14 +15,14 @@
     <g>
       <rect x="40" y="215" width="400" height="90" rx="12" fill="#ffffff" stroke="#e8e5df"/>
       <text x="60" y="247" font-size="16" font-weight="700" fill="#1a1916">类型块 · 四选一</text>
-      <text x="60" y="273" font-size="13" fill="#6b6964">skill 5 块 · cli 5 块 · app 6 块 · docs 5 块</text>
+      <text x="60" y="273" font-size="13" fill="#6b6964">skill 5 块 · cli 6 块 · app 6 块 · docs 5 块</text>
       <text x="60" y="293" font-size="13" fill="#6b6964">按项目类型取一组</text>
     </g>
 
     <g>
       <rect x="40" y="320" width="400" height="90" rx="12" fill="#ffffff" stroke="#e8e5df"/>
       <text x="60" y="352" font-size="16" font-weight="700" fill="#1a1916">附加块 · 按条件加</text>
-      <text x="60" y="378" font-size="13" fill="#6b6964">ci / faq / changelog / contributing</text>
+      <text x="60" y="378" font-size="13" fill="#6b6964">选型 / 演示 / 性能 / 安全 / 生态 / 支持 / 边界 / 赞助</text>
       <text x="60" y="398" font-size="13" fill="#6b6964">star-record 达标才装</text>
     </g>
 
@@ -49,7 +49,7 @@
     <text x="584" y="279" font-size="13" fill="#1a1916">类型块：skill / cli / app / docs 取一组</text>
 
     <rect x="570" y="294" width="560" height="24" rx="6" fill="#C0A276" fill-opacity="0.18" stroke="#C0A276"/>
-    <text x="584" y="311" font-size="13" fill="#1a1916">附加块：ci / faq / changelog / contributing</text>
+    <text x="584" y="311" font-size="13" fill="#1a1916">附加块：选型 / 演示 / 安全 / 支持 按需插三处</text>
 
     <rect x="570" y="326" width="560" height="24" rx="6" fill="#C0A276" fill-opacity="0.18" stroke="#C0A276" stroke-dasharray="5 4"/>
     <text x="584" y="343" font-size="13" fill="#1a1916">条件块：Star 记录，达标才装</text>

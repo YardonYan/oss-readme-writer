@@ -15,7 +15,7 @@ description: 为要开源到 GitHub 的项目撰写 README 与 About 栏（仓�
 
 1. **盘点项目素材**：从代码库、用户口述、已有文档里提取——定位、核心特性、技术栈与语言、安装运行方式、可演示的产出、已知边界。素材不足时只问最关键的一两点，不连环追问。
 2. **判项目类型**：对照 `references/project-types.md` 归入 Agent 技能包 / CLI 工具 / 应用系统 / 文档合集；跨类型按主产物归类。
-3. **选块装配**：跑 `python scripts/assemble_readme.py --type <类型> --lang zh|en` 拼出骨架；仓库满足条件时加 `--addons ci,faq,changelog,contributing`，Star 记录达标才加 `--star-record`，可关块（如 CLI 排错）确实不需要时加 `--skip <块 id>`。规则见 `references/block-system.md`。
+3. **选块装配**：跑 `python scripts/assemble_readme.py --type <类型> --lang zh|en` 拼出骨架；仓库满足条件时加对应的附加块（`--addons` 可叠加，14 个块的触发条件见 `references/block-system.md` 的附加块清单），Star 记录达标才加 `--star-record`，可关块（如 CLI 排错）确实不需要时加 `--skip <块 id>`。规则见 `references/block-system.md`。
 4. **先定 About**：按 `references/about-and-topics.md` 写双语描述与标签；README 顶部的一句话标语与它保持一致。
 5. **填充成稿**：逐块替换 `{{占位符}}`，按 `references/readme-blueprint.md` 决定每节详略，按 `assets/illustration-rules.md` 配 2–6 张图（常规 3–4 张）；成品里不留块标记和写法注释。
 6. **自检交付**：在仓库根目录跑 `python scripts/check_readme.py --all .`，一次查残留占位符与块标记、断图、失效锚点、围栏未闭合、目录错位、图数与徽章数越界、表格列数不一致、中英两版不平行、块库不一致；再补 `--about` 与 `--topics` 查描述和标签，最后照 `references/checklist.md` 把人工项过一遍；需要作者补真实数字、链接、截图的位置明确标注，不编造。
@@ -39,10 +39,10 @@ description: 为要开源到 GitHub 的项目撰写 README 与 About 栏（仓�
 - `references/project-types.md` — 按项目类型分型：四类各自的章节侧重、用哪些块、典型误区与参照标杆。
 - `references/readme-blueprint.md` — README 逐章节蓝图：每节写什么、怎么写、通行做法与取舍；含 Star 记录触发阈值。
 - `references/about-and-topics.md` — About 描述公式、正反例与标签选择规则。
-- `references/external-cases.md` — 按四类项目分组的标杆案例：技能包 / CLI / 应用系统 / 合集，各自写法参照、外链与致谢。
+- `references/external-cases.md` — 按四类项目分组的标杆案例，外加 30 个高星仓库的板块频次表：哪个板块值得做成块、哪些当场否掉。
 - `assets/illustration-rules.md` — 插画与图示规范：配几张图、SVG 手写规范、截图纪律、禁止清单。
 - `assets/README-template.md` — 单文件兜底骨架，不跑脚本时直接套用。
-- `examples/cli-readme-example.md`、`examples/skill-readme-example.md` — CLI 与技能包两类成品 README（各带英文版），示范每节写多长、表格几列，本身通过自检。
+- `examples/` — 四类各一份成品 README（`cli` / `skill` / `app` / `docs`，各带英文版），示范每节写多长、表格几列，本身通过自检。
 - `references/checklist.md` — 交付前清单：六组可打勾条目，⚙ 标记的由脚本自动查，其余人工过一遍。
 - `scripts/check_readme.py` — 交付前自检：README 完整性（占位符、断图、锚点、围栏、目录、图数、徽章数、表格列数）、中英平行、块库一致性、About 与 topics。
 

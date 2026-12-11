@@ -22,12 +22,15 @@
 ## Contents
 
 - [What this is](#what-this-is)
+- [Why this one](#why-this-one)
 - [Stack and architecture](#stack-and-architecture)
 - [Requirements](#requirements)
 - [Run it locally](#run-it-locally)
 - [Accounts and permissions](#accounts-and-permissions)
 - [Demo](#demo)
 - [Deploy](#deploy)
+- [Security and data](#security-and-data)
+- [Support](#support)
 - [Scope](#scope)
 - [License](#license)
 
@@ -41,6 +44,18 @@ ticket-flow pulls that loop into one system:
 2. **Dispatch** — round-robin by skill group, manual reassignment allowed, all logged.
 3. **Follow-up** — a reminder 30 minutes before the deadline, escalating to the team lead.
 4. **Review** — weekly report by assignee, category and response time.
+
+## Why this one
+
+There are three options: keep the group chat plus a shared sheet, buy a SaaS helpdesk, or build one.
+
+| Your situation | Recommendation |
+| --- | --- |
+| Tickets stay on the intranet, data cannot leave | Use ticket-flow; one machine with Docker Compose |
+| Two or three people, under ten tickets a day | Stay on chat plus a sheet; migrate past ten |
+| You need phone support and a call centre | This system only takes web forms; use a helpdesk product |
+
+**Not for**: teams that need phones and multiple channels. One edition difference only—the community build has no LDAP login.
 
 ## Stack and architecture
 
@@ -118,6 +133,27 @@ Crop browser chrome, and caption each shot with the page and the path that reach
 | Manual | Teams already on Kubernetes | Build the image, apply the manifests under `deploy/` |
 
 Three settings are mandatory in production: `DATABASE_URL`, `SESSION_SECRET`, `REDIS_URL`. The startup check rejects a default `SESSION_SECRET`.
+
+## Security and data
+
+| Topic | Detail |
+| --- | --- |
+| Report a vulnerability | `security@example.com`; first reply within 3 business days |
+| Data handling | Everything stays in your own PostgreSQL; nothing is uploaded |
+| Network access | Only the notifier calls a WeCom webhook, and it can be switched off |
+| Attachments | Local disk or your own object storage, never an external CDN |
+
+Known limit: attachments are not virus-scanned; add a layer before exposing this to the internet.
+
+## Support
+
+| I want to… | Go to | Typical wait |
+| --- | --- | --- |
+| Ask about deploy or config | Internal group, or an Issue | 1–2 business days |
+| Report a bug | Issue, with `docker compose logs api` output | triaged weekly |
+| Request a feature | Describe the situation in an Issue first | no date promised |
+
+There are two maintainers, both on the business side; check the notes under `deploy/` first.
 
 ## Scope
 

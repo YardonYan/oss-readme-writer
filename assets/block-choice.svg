@@ -52,6 +52,6 @@
 
   <rect x="48" y="490" width="1104" height="72" rx="12" fill="#ffffff" stroke="#e8e5df" stroke-dasharray="5 4"/>
   <text x="72" y="520" font-size="14" fill="#1a1916" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">第二问：仓库还有别的特征吗？有就叠附加块，达标才叠条件块</text>
-  <text x="72" y="544" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">附加块：ci · faq · changelog · contributing（docs 已内置贡献块，自动跳过）</text>
+  <text x="72" y="544" font-size="13" fill="#6b6964" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">附加块 14 个：选型 / 演示 / 性能 / 安全 / 生态 / 支持 / 路线图 / 边界 / 赞助 / 引用</text>
   <text x="1152" y="544" text-anchor="end" font-size="13" fill="#c96442" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">条件块：star-record，star ≥ 100 才装</text>
 </svg>
