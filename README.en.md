@@ -1,0 +1,183 @@
+<div align="center">
+
+<img src="./assets/hero.svg" alt="oss-readme-writer cover" width="100%" />
+
+# oss-readme-writer
+
+> A Markdown skill for AI agents that writes READMEs, About descriptions and topics for open-source repositories, so every repo reads like it came from the same author.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-c96442.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/Version-1.0.0-c96442.svg)]()
+![Markdown](https://img.shields.io/badge/format-markdown-6b6964.svg)
+[![Zero runtime deps](https://img.shields.io/badge/deps-zero-6b6964.svg)]()
+
+[中文](README.md) · **English**
+
+</div>
+
+## Contents
+
+- [What this is](#what-this-is)
+- [Split by project type](#split-by-project-type)
+- [Core capabilities](#core-capabilities)
+- [Install and use](#install-and-use)
+- [Sample snippets](#sample-snippets)
+- [Structure](#structure)
+- [Pre-release check](#pre-release-check)
+- [Acknowledgments](#acknowledgments)
+- [License](#license)
+
+## What this is
+
+Common pain points when writing repo-facing docs:
+
+- **Inconsistent voice**: each README drifts in phrasing, badges and headings.
+- **Adjective-heavy copy**: lots of "powerful, modern, empowering" with no concrete payoff.
+- **Disconnected presentation**: the README, About line and topics do not line up.
+- **One template for everything**: skills, CLIs, admin systems and collections are read for different reasons.
+
+oss-readme-writer is a set of Markdown rules an AI agent applies when drafting open-source presentation copy: classify the project first, fix the About, lay out the README from a blueprint, then run the self-check. It ships no runnable program—rules, templates, examples and a zero-dependency validation script.
+
+**Workflow**
+
+1. **Gather material** — positioning, features, stack, run steps, boundaries.
+2. **Classify** — skill package / CLI / application / collection, and set the section emphasis.
+3. **Write the About first** — bilingual description and topics, aligned with the README headline.
+4. **Draft from the blueprint** — fill the skeleton section by section.
+5. **Check and deliver** — pass the tone and visual checklist; mark pending items, do not invent facts.
+
+## Split by project type
+
+Different repositories answer different questions from their readers. Classify first, then decide which sections go deep and which collapse.
+
+<p align="center">
+<img src="./assets/type-map.svg" alt="README breakdown across four project types" width="100%" />
+</p>
+
+| Type | What readers want | README emphasis |
+| --- | --- | --- |
+| Agent skill package | Does it load in my agent, when does it trigger, what does it output, where are the limits | Trigger scenario → bundled rules → three install paths → compatible tools |
+| CLI tool | One command to get running, everyday usage, available flags | Pain point → install → quick start (command + output) → examples → structure |
+| Application / admin system | How to run it, stack and architecture, access, deployment | Value → architecture and dependencies → step-by-step startup → screenshots → deploy config |
+| Documentation / collection | What entries exist, what each does, how to reuse | Index tables → entry cards → minimal example → contribution rules |
+
+Full rules, required sections and common mistakes are in `references/project-types.md`.
+
+## Core capabilities
+
+| Capability | What it gives you |
+| --- | --- |
+| README blueprint | A 14-section order, with what to write and what to trade off; optional Star History block |
+| About formula | Chinese positioning + quantified selling points + boundary, English restated; good/bad examples |
+| Topics rules | Type / compatible tools / topic / form categories, kebab-case, with banned generic terms |
+| Style baseline | Tone discipline, AI-jargon table, color and font tokens, badge and collapsible conventions |
+| Type breakdown | Section emphasis, install paths and About wording for four project kinds |
+| Example snippets | Ready About samples and minimal input-output pairs per type |
+| Check script | Zero-dependency Python script that flags placeholders, About issues and invalid topics |
+
+## Install and use
+
+### Mount as an agent skill
+
+Copy the folder into your agent's skills directory, or link it; the harness discovers `SKILL.md` per its own mechanism.
+
+```bash
+cp -R oss-readme-writer /path/to/your/skills/
+```
+
+### Read directly
+
+You can also open the files under `references/` and follow the rules without mounting.
+
+**Support matrix**
+
+| Environment / form | Support | Notes |
+| --- | --- | --- |
+| Agent skill loading | ✅ | Harness reads `SKILL.md` and its referenced files |
+| Plain Markdown reading | ✅ | Zero runtime dependencies, editable in any editor |
+| Check script | ✅ | Python 3.10+, standard library only |
+| Runnable product / CLI | ❌ | This skill ships no executable program |
+
+**Out of scope**
+
+| Scenario | Why it does not fit |
+| --- | --- |
+| Internal design docs, API docs | The skill targets public-facing presentation only |
+| Blog posts, code comments | Outside README / About scope |
+| Fabricated screenshots, demo data or testimonials | Missing pieces stay marked as pending; nothing is invented |
+
+## Sample snippets
+
+`examples/about-snippets.md` holds a finished About and its README emphasis for each of the four types, ready to adapt:
+
+- Agent skill package
+- CLI / command-line tool
+- Application / admin / full-stack project
+- Documentation / template / collection
+
+## Structure
+
+```text
+oss-readme-writer/
+├── SKILL.md                        # Skill entry
+├── LICENSE                         # MIT license
+├── README.md                       # This file (Chinese)
+├── README.en.md                    # English parallel version
+├── assets/
+│   ├── hero.svg                    # Cover banner
+│   ├── type-map.svg                # Project type breakdown diagram
+│   └── README-template.md           # Fillable skeleton template
+├── examples/
+│   └── about-snippets.md           # Finished About samples per type
+├── scripts/
+│   └── check_readme.py             # Pre-release validation script
+└── references/
+    ├── personal-style.md           # Style baseline
+    ├── project-types.md            # Project type rules
+    ├── readme-blueprint.md         # README section blueprint
+    ├── about-and-topics.md         # About and topics rules
+    └── external-cases.md           # External benchmark cases and attribution
+```
+
+## Pre-release check
+
+Run the script before publishing to catch leftover placeholders, non-conforming About and invalid topics:
+
+```bash
+python scripts/check_readme.py --readme README.md
+python scripts/check_readme.py --about "中文描述 | English restatement"
+python scripts/check_readme.py --topics agent-skill,markdown,readme
+```
+
+It prints `RESULT: PASS` when clean, and lists every issue with exit code 1 otherwise.
+
+## Acknowledgments
+
+The writing patterns draw on open-source projects maintained by enterprises and professional organizations below. Only their organization and expression are referenced; no original text, screenshots or assets are copied.
+
+| Project | Maintainer | What was borrowed |
+| --- | --- | --- |
+| React | Meta | One-line positioning; parallel install paths; examples and docs in one place |
+| Next.js | Vercel | Benefit comparison; one-command quick start; platform integration notes |
+| Tailwind CSS | Tailwind Labs | Brand header; feature grouping; config and demo layout |
+| Django | Django Software Foundation | Layered sections; install, tutorial, docs and contribution in their own places |
+| Flask | Pallets | Minimal header; examples first; version and navigation clarity |
+| FastAPI | Community (tiangolo) | Icon-accented features; stack list; interactive docs entry |
+| Prisma | Prisma | Feature tables; client examples; ecosystem links |
+| LangChain | LangChain AI | Modular navigation; examples and versioning layered apart |
+| Homebrew | Homebrew team | One-command install; platform support table; explicit license |
+| Grafana | Grafana Labs | Screenshot proof; plugin ecosystem; contribution guide |
+| scikit-learn | scikit-learn community | Capability matrix; install and docs; citation conventions |
+| Helm | CNCF | Concept navigation; install commands; architecture and community norms |
+
+## License
+
+[MIT](LICENSE). Use, modify and redistribute freely; keep the copyright notice.
+
+Copyright 2026 YardonYan
+
+<div align="center">
+
+[Back to top](#readme-top) · [中文](README.md)
+
+</div>
