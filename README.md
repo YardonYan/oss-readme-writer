@@ -9,7 +9,7 @@
 > 为要开源到 GitHub 的项目写 README、About 描述和 topics 标签，让不同仓库的门面读起来是同一个作者的手笔。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-c96442.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.0.0-c96442.svg)]()
+[![Version](https://img.shields.io/badge/Version-1.1.0-c96442.svg)]()
 ![Markdown](https://img.shields.io/badge/format-markdown-6b6964.svg)
 [![Zero runtime deps](https://img.shields.io/badge/deps-zero-6b6964.svg)]()
 
@@ -21,6 +21,7 @@
 
 - [这是什么](#这是什么)
 - [按项目类型分流](#按项目类型分流)
+- [块化装配](#块化装配)
 - [核心能力](#核心能力)
 - [安装与使用](#安装与使用)
 - [样例片段](#样例片段)
@@ -38,15 +39,16 @@
 - **门面割裂**：README 的卖点和 About 简介、topics 标签对不上。
 - **一套模板套所有项目**：技能包、CLI、管理系统、合集仓库，读者想看的东西并不一样。
 
-oss-readme-writer 是一套 Markdown 规范，给 AI Agent 写开源门面时套用：先判项目类型，再定 About，按蓝图成稿，最后跑自检。它本身不含可运行程序，是规则、模板、范例和一个零依赖校验脚本。
+oss-readme-writer 是一套 Markdown 规范加一个块库，给 AI Agent 写开源门面时套用：先判项目类型，再按类型拼块出骨架，定 About，填充成稿，最后跑自检。它本身不含可运行程序，是规则、32 个可拼装块、范例和两个零依赖脚本。
 
 **流程**
 
 1. **盘点素材** — 定位、特性、技术栈、运行方式、已知边界。
 2. **判类型** — 归入技能包 / CLI / 应用系统 / 文档合集，确定章节侧重。
-3. **先写 About** — 出双语描述和 topics，README 标语与之对齐。
-4. **按蓝图成稿** — 套模板骨架逐节填充。
-5. **自检** — 过口吻与视觉清单，标注待补项，不编造。
+3. **选块装配** — 公共块 + 类型块 + 条件附加块，脚本拼出中英两版骨架。
+4. **先写 About** — 出双语描述和 topics，README 标语与之对齐。
+5. **填充成稿** — 逐块替换占位符，补图示与表格。
+6. **自检交付** — 过口吻与视觉清单，标注待补项，不编造。
 
 ## 按项目类型分流
 
@@ -65,17 +67,58 @@ oss-readme-writer 是一套 Markdown 规范，给 AI Agent 写开源门面时套
 
 分型细则、各类必备章节和典型误区，见 `references/project-types.md`。
 
+## 块化装配
+
+一份模板套所有项目会写偏。所以 README 被拆成块：公共块管头尾骨架，类型块管四类项目的正文差异，附加块按条件加，条件块达标才装。
+
+<p align="center">
+<img src="./assets/pipeline.svg" alt="块化装配流程：盘点素材、判类型、选块、填充内容、自检交付" width="100%" />
+</p>
+
+**三类块怎么拼成一份 README**
+
+<p align="center">
+<img src="./assets/block-stack.svg" alt="块库拼装示意：公共块、类型块、附加块组合成一份 README" width="100%" />
+</p>
+
+| 类别 | 数量 | 作用 | 例子 |
+| --- | --- | --- | --- |
+| 公共块 | 6 | 每个仓库都要的头尾骨架 | `header` `toc` `what` `acknowledgements` `license` `footer` |
+| 类型块 | 5–6 / 类 | 四类项目各自的正文骨架 | `skill-install` `cli-quickstart` `app-start` `docs-index` |
+| 附加块 | 4 | 仓库满足条件才加 | `addon-ci` `addon-faq` `addon-changelog` `addon-contributing` |
+| 条件块 | 1 | 达标才装 | `star-record` |
+
+**一条命令拼骨架**
+
+```bash
+python scripts/assemble_readme.py --list
+python scripts/assemble_readme.py --type skill
+python scripts/assemble_readme.py --type cli --lang en --addons ci,faq
+python scripts/assemble_readme.py --type app --star-record --out README.skeleton.md
+```
+
+目录按已拼装块的二级标题自动生成，锚点按 GitHub 规则推算；被跳过或未装配的块会在标准错误里说明原因。
+
+**条件块示例：Star 记录**
+
+Star 趋势图不是想挂就挂，满足任一条件才装：star >= 100；仓库公开满 3 个月且仍在增长；合集 / 索引类可放宽到 50。不达标就整块省略——0 star 挂一条空曲线比不挂更难看。本仓刚建、star 为 0，所以这份 README 里没有这一块。
+
+块清单与装配顺序见 `blocks/manifest.json`，装配规则见 `references/block-system.md`。
+
 ## 核心能力
 
 | 能力 | 说明 |
 | --- | --- |
-| README 蓝图 | 14 节组织顺序，每节写什么、怎么取舍；含 Star 记录可选节 |
+| 块库 | 32 个可拼装块：6 公共 + 21 类型 + 4 附加 + 1 条件，中英两版写在同一文件里保持平行 |
+| 装配脚本 | 按类型、语言、附加块拼出骨架，自动生成目录，零依赖 |
+| README 蓝图 | 14 节组织顺序，每节写什么、怎么取舍；含 Star 记录触发阈值 |
 | About 公式 | 中文定位 + 量化卖点 + 边界，英文同义复述；附正反例 |
 | topics 规则 | 类型 / 兼容工具 / 主题 / 形态四类，kebab-case，附禁用泛词 |
 | 风格基线 | 口吻纪律、去 AI 味黑话表、配色字体令牌、徽章与折叠规范 |
-| 分型分流 | 四类项目各自的章节侧重、安装写法与 About 口径 |
+| 分型分流 | 四类项目各自的章节侧重、用哪些块、典型误区与参照标杆 |
+| 插画规范 | 配几张图、SVG 手写规范、截图纪律、禁止清单 |
 | 范例片段 | 四类项目的 About 成品样例与最小输入输出对照 |
-| 自检脚本 | 零依赖 Python 脚本，拦占位符、About 格式与 topics 违规 |
+| 自检脚本 | 零依赖 Python 脚本，拦残留占位符、About 格式与 topics 违规 |
 
 ## 安装与使用
 
@@ -97,7 +140,8 @@ cp -R oss-readme-writer /path/to/your/skills/
 | --- | --- | --- |
 | Agent 技能加载 | ✅ | harness 读取 `SKILL.md` 与引用文件 |
 | 纯 Markdown 阅读 | ✅ | 无运行时依赖，任意编辑器可看 |
-| 校验脚本 | ✅ | Python 3.10+，标准库实现 |
+| 装配脚本 | ✅ | Python 3.10+，标准库实现，按类型拼骨架 |
+| 自检脚本 | ✅ | Python 3.10+，标准库实现 |
 | 可执行产品 / CLI | ❌ | 本技能不提供可运行程序 |
 
 **不适用场景**
@@ -125,15 +169,28 @@ oss-readme-writer/
 ├── LICENSE                         # MIT 许可证
 ├── README.md                       # 本文件（中文）
 ├── README.en.md                    # 英文平行版本
+├── blocks/
+│   ├── manifest.json               # 块清单：归属、位置、触发条件
+│   ├── common/                     # 公共块：header / toc / what / star-record / 致谢 / 许可证 / 页脚
+│   ├── skill/                      # 技能包类型块
+│   ├── cli/                        # CLI 类型块
+│   ├── app/                        # 应用系统类型块
+│   ├── docs/                       # 文档合集类型块
+│   └── addons/                     # 条件附加块：ci / faq / changelog / contributing
 ├── assets/
 │   ├── hero.svg                    # 封面横幅
 │   ├── type-map.svg                # 项目类型分型图
-│   └── README-template.md           # 可套用骨架模板
+│   ├── pipeline.svg                # 装配流程图
+│   ├── block-stack.svg             # 块拼装示意图
+│   ├── illustration-rules.md       # 插画与图示规范
+│   └── README-template.md          # 单文件兜底骨架
 ├── examples/
 │   └── about-snippets.md           # 四类 About 成品样例
 ├── scripts/
+│   ├── assemble_readme.py          # 块装配脚本
 │   └── check_readme.py             # 交付前自检脚本
 └── references/
+    ├── block-system.md             # 块体系与装配规则
     ├── personal-style.md           # 风格基线
     ├── project-types.md            # 项目类型分型规则
     ├── readme-blueprint.md         # README 章节蓝图
@@ -151,7 +208,7 @@ python scripts/check_readme.py --about "中文描述 | English restatement"
 python scripts/check_readme.py --topics agent-skill,markdown,readme
 ```
 
-全部通过输出 `RESULT: PASS`；有问题逐项列出，退出码为 1。
+全部通过输出 `RESULT: PASS`；有问题逐项列出，退出码为 1。骨架里没替换完的块占位符也会被拦下来。
 
 ## 致谢与参考
 

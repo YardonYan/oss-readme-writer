@@ -9,7 +9,7 @@
 > A Markdown skill for AI agents that writes READMEs, About descriptions and topics for open-source repositories, so every repo reads like it came from the same author.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-c96442.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.0.0-c96442.svg)]()
+[![Version](https://img.shields.io/badge/Version-1.1.0-c96442.svg)]()
 ![Markdown](https://img.shields.io/badge/format-markdown-6b6964.svg)
 [![Zero runtime deps](https://img.shields.io/badge/deps-zero-6b6964.svg)]()
 
@@ -21,6 +21,7 @@
 
 - [What this is](#what-this-is)
 - [Split by project type](#split-by-project-type)
+- [Block assembly](#block-assembly)
 - [Core capabilities](#core-capabilities)
 - [Install and use](#install-and-use)
 - [Sample snippets](#sample-snippets)
@@ -38,15 +39,16 @@ Common pain points when writing repo-facing docs:
 - **Disconnected presentation**: the README, About line and topics do not line up.
 - **One template for everything**: skills, CLIs, admin systems and collections are read for different reasons.
 
-oss-readme-writer is a set of Markdown rules an AI agent applies when drafting open-source presentation copy: classify the project first, fix the About, lay out the README from a blueprint, then run the self-check. It ships no runnable program—rules, templates, examples and a zero-dependency validation script.
+oss-readme-writer is a set of Markdown rules plus a block library that an AI agent applies when drafting open-source presentation copy: classify the project, assemble a skeleton from blocks, fix the About, fill it in, then run the self-check. It ships no runnable program—rules, 32 composable blocks, examples and two zero-dependency scripts.
 
 **Workflow**
 
 1. **Gather material** — positioning, features, stack, run steps, boundaries.
 2. **Classify** — skill package / CLI / application / collection, and set the section emphasis.
-3. **Write the About first** — bilingual description and topics, aligned with the README headline.
-4. **Draft from the blueprint** — fill the skeleton section by section.
-5. **Check and deliver** — pass the tone and visual checklist; mark pending items, do not invent facts.
+3. **Assemble blocks** — common blocks plus type blocks plus conditional add-ons, in both languages.
+4. **Write the About first** — bilingual description and topics, aligned with the README headline.
+5. **Fill it in** — replace every placeholder block by block, add diagrams and tables.
+6. **Check and deliver** — pass the tone and visual checklist; mark pending items, do not invent facts.
 
 ## Split by project type
 
@@ -65,15 +67,56 @@ Different repositories answer different questions from their readers. Classify f
 
 Full rules, required sections and common mistakes are in `references/project-types.md`.
 
+## Block assembly
+
+One template for every project writes the wrong thing. So the README is split into blocks: common blocks for the head and tail, type blocks for the body of each project kind, add-ons when a condition holds, and one conditional block that is only mounted when it earns its place.
+
+<p align="center">
+<img src="./assets/pipeline.svg" alt="Block assembly flow: gather material, classify, pick blocks, fill in, check and deliver" width="100%" />
+</p>
+
+**How three kinds of blocks become one README**
+
+<p align="center">
+<img src="./assets/block-stack.svg" alt="Block library assembly: common, type and add-on blocks combined into one README" width="100%" />
+</p>
+
+| Kind | Count | What it does | Examples |
+| --- | --- | --- | --- |
+| Common | 6 | Head and tail skeleton every repo needs | `header` `toc` `what` `acknowledgements` `license` `footer` |
+| Type | 5–6 each | Body skeleton for each of the four project kinds | `skill-install` `cli-quickstart` `app-start` `docs-index` |
+| Add-on | 4 | Mounted only when the repo qualifies | `addon-ci` `addon-faq` `addon-changelog` `addon-contributing` |
+| Conditional | 1 | Mounted only above a threshold | `star-record` |
+
+**One command builds the skeleton**
+
+```bash
+python scripts/assemble_readme.py --list
+python scripts/assemble_readme.py --type skill
+python scripts/assemble_readme.py --type cli --lang en --addons ci,faq
+python scripts/assemble_readme.py --type app --star-record --out README.skeleton.md
+```
+
+The table of contents is generated from the level-two headings of the assembled blocks, with anchors derived from GitHub's rules; skipped or unmounted blocks are explained on stderr.
+
+**Conditional block example: Star history**
+
+A star trend chart is not decoration. Mount it when at least one condition holds: 100 stars or more; the repo has been public for three months and is still growing; or it is a collection or index, where the curve is itself the proof of adoption and 50 is enough. Below the threshold the whole block is dropped—an empty curve at zero stars looks worse than no curve. This repo was created today with zero stars, so its own README has no such section.
+
+The block inventory and assembly order live in `blocks/manifest.json`; the rules are in `references/block-system.md`.
+
 ## Core capabilities
 
 | Capability | What it gives you |
 | --- | --- |
-| README blueprint | A 14-section order, with what to write and what to trade off; optional Star History block |
+| Block library | 32 composable blocks: 6 common, 21 type, 4 add-on, 1 conditional; both languages live in the same file so they stay parallel |
+| Assembly script | Builds a skeleton by type, language and add-ons, generates the table of contents, zero dependencies |
+| README blueprint | A 14-section order, with what to write and what to trade off; includes the Star history thresholds |
 | About formula | Chinese positioning + quantified selling points + boundary, English restated; good/bad examples |
 | Topics rules | Type / compatible tools / topic / form categories, kebab-case, with banned generic terms |
 | Style baseline | Tone discipline, AI-jargon table, color and font tokens, badge and collapsible conventions |
-| Type breakdown | Section emphasis, install paths and About wording for four project kinds |
+| Type breakdown | Section emphasis, which blocks to use, common mistakes and benchmarks for four project kinds |
+| Illustration rules | How many figures, hand-written SVG spec, screenshot discipline, banned patterns |
 | Example snippets | Ready About samples and minimal input-output pairs per type |
 | Check script | Zero-dependency Python script that flags placeholders, About issues and invalid topics |
 
@@ -97,6 +140,7 @@ You can also open the files under `references/` and follow the rules without mou
 | --- | --- | --- |
 | Agent skill loading | ✅ | Harness reads `SKILL.md` and its referenced files |
 | Plain Markdown reading | ✅ | Zero runtime dependencies, editable in any editor |
+| Assembly script | ✅ | Python 3.10+, standard library only, builds skeletons by type |
 | Check script | ✅ | Python 3.10+, standard library only |
 | Runnable product / CLI | ❌ | This skill ships no executable program |
 
@@ -123,17 +167,30 @@ You can also open the files under `references/` and follow the rules without mou
 oss-readme-writer/
 ├── SKILL.md                        # Skill entry
 ├── LICENSE                         # MIT license
-├── README.md                       # This file (Chinese)
-├── README.en.md                    # English parallel version
+├── README.md                       # Chinese version
+├── README.en.md                    # This file (English)
+├── blocks/
+│   ├── manifest.json               # Block inventory: group, slot, conditions
+│   ├── common/                     # Common blocks: header / toc / what / star-record / acknowledgements / license / footer
+│   ├── skill/                      # Skill package blocks
+│   ├── cli/                        # CLI blocks
+│   ├── app/                        # Application blocks
+│   ├── docs/                       # Documentation and collection blocks
+│   └── addons/                     # Conditional add-ons: ci / faq / changelog / contributing
 ├── assets/
 │   ├── hero.svg                    # Cover banner
 │   ├── type-map.svg                # Project type breakdown diagram
-│   └── README-template.md           # Fillable skeleton template
+│   ├── pipeline.svg                # Assembly flow diagram
+│   ├── block-stack.svg             # Block assembly diagram
+│   ├── illustration-rules.md       # Illustration and diagram rules
+│   └── README-template.md          # Single-file fallback skeleton
 ├── examples/
 │   └── about-snippets.md           # Finished About samples per type
 ├── scripts/
+│   ├── assemble_readme.py          # Block assembly script
 │   └── check_readme.py             # Pre-release validation script
 └── references/
+    ├── block-system.md             # Block system and assembly rules
     ├── personal-style.md           # Style baseline
     ├── project-types.md            # Project type rules
     ├── readme-blueprint.md         # README section blueprint
@@ -151,7 +208,7 @@ python scripts/check_readme.py --about "中文描述 | English restatement"
 python scripts/check_readme.py --topics agent-skill,markdown,readme
 ```
 
-It prints `RESULT: PASS` when clean, and lists every issue with exit code 1 otherwise.
+It prints `RESULT: PASS` when clean, and lists every issue with exit code 1 otherwise. Unreplaced block placeholders left in a skeleton are flagged too.
 
 ## Acknowledgments
 
