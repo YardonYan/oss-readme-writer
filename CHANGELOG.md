@@ -1,0 +1,62 @@
+# 更新日志
+
+版本号按语义化版本；只记对外可见的规则、块、脚本与示例变化，不记措辞微调。
+
+## [1.3.1] - 2026-12-11
+
+### 新增
+
+- `examples/cli-readme-example.md` 与英文版：CLI 类**填好的成品**示例（不是骨架），按自身规范写完并通过 `check_readme.py`。
+- `references/project-types.md` 增加「同一个问题，四类怎么写」对照表：定位、安装、证明、配置、排错、边界六行，四类各一列。
+- 本更新日志。
+
+### 变更
+
+- README「样例片段」改为先指成品示例、再指 About 片段；文件结构同步。
+
+## [1.3.0] - 2026-12-11
+
+### 新增
+
+- `check_readme.py --peer`：比对中英两版的标题层级、图数、表数是否平行。
+- `check_readme.py --blocks`：块库六类校验（登记与文件双向、双语段、占位符配对、块头 id、可关块越界）。
+- `check_readme.py --all`：一条命令跑完 README、双版平行、块库。
+- README 检查扩展：断图、`#readme-top` 锚点缺失、代码围栏未闭合、目录锚点错位或漏节。
+
+### 修复
+
+- 块头 id 校验原先用子串匹配，`cli-installx` 会被当成 `cli-install` 放过；改为正则提取后精确比对。
+- `README-template.md` 排错节改为三列表，Star 记录节补上触发阈值。
+
+## [1.2.1] - 2026-12-11
+
+### 新增
+
+- 可关块机制：manifest 登记 `optional`，装配脚本新增 `--skip`，`--list` 标出可关块。
+
+### 变更
+
+- `cli-troubleshoot` 由必选改为可关（默认装配）。
+
+## [1.2.0] - 2026-12-11
+
+### 新增
+
+- CLI 类型块 `cli-troubleshoot`：症状 → 原因 → 处置三列表 + 折叠排查顺序。
+- 插画上限从 2–4 张放宽到 2–6 张，补配额逻辑与排序规则。
+- `assets/block-choice.svg`（选块决策图）、`assets/blueprint-layers.svg`（章节三层渐进披露）。
+
+## [1.1.0] - 2026-12-11
+
+### 新增
+
+- 块化装配体系：`blocks/manifest.json` + 32 个块（公共 / 类型 / 附加 / 条件），中英双语段同文件。
+- `scripts/assemble_readme.py`：按类型、语言、附加块拼骨架，自动生成目录与锚点。
+- `assets/illustration-rules.md`、`assets/pipeline.svg`、`assets/block-stack.svg`、`references/block-system.md`。
+- Star 记录改为条件块，写明触发阈值。
+
+## [1.0.0] - 2026-12-11
+
+### 新增
+
+- 首个版本：`SKILL.md`、四类项目分型、README 章节蓝图、About 与 topics 规范、风格基线、双版 README、`check_readme.py`。
